@@ -8,7 +8,7 @@
   <title>Clube do Blefe — Jogo da Família</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root { color-scheme: light; }
@@ -328,21 +328,17 @@ function calculateScoresAndFinish() {
   state.screen='result';playSound('win');launchVintageConfetti();render();
 }
 
+
 function mascotCard(m) {
   const selected = state.selectedMascotId === m.id;
   return `
-    <button
-      type="button"
-      onclick="selectMascot('${m.id}')"
-      class="mascot-option mascot-${m.id} ${selected ? 'is-selected' : ''}"
-      aria-pressed="${selected}"
-      aria-label="Escolher ${m.name}"
-    >
-      <span class="mascot-role">${m.roleTag}</span>
-      <span class="mascot-figure">${m.svg}</span>
-      <span class="mascot-option-name">${m.name}</span>
-      <span class="mascot-option-desc">${m.desc}</span>
-      <span class="mascot-selected-mark">${selected ? '✓ ESCOLHIDO' : 'ESCOLHER'}</span>
+    <button type="button" onclick="selectMascot('${m.id}')"
+      class="mascot-poster-choice ${selected ? 'is-selected' : ''}"
+      aria-pressed="${selected}" aria-label="Escolher ${m.name}">
+      <span class="poster-mascot-art">${m.svg}</span>
+      <span class="poster-mascot-name">${m.name}</span>
+      <span class="poster-mascot-role">${m.roleTag}</span>
+      <span class="poster-mascot-check">${selected ? '✓ SELECIONADO' : 'ESCOLHER'}</span>
     </button>
   `;
 }
@@ -350,110 +346,108 @@ function mascotCard(m) {
 function renderSetupScreen() {
   const playersHTML = state.players.length
     ? `
-      <div class="player-roster-grid">
+      <div class="player-list">
         ${state.players.map(p => {
           const mascot = getMascot(p.mascotId);
           return `
-            <div class="player-roster-item animate-card">
-              <div class="player-roster-avatar">${mascot.svg}</div>
-              <div class="player-roster-copy">
+            <div class="player-item animate-card">
+              <span class="player-mascot">${mascot.svg}</span>
+              <span class="player-info">
                 <strong>${esc(p.name)}</strong>
-                <span>${mascot.name}${p.score ? ' · ' + p.score + ' PTS' : ''}</span>
-              </div>
-              <button onclick="removePlayer('${p.id}')" class="player-remove" type="button" title="Remover jogador" aria-label="Remover ${esc(p.name)}">×</button>
+                <small>${mascot.name}${p.score ? ' · ' + p.score + ' PTS' : ''}</small>
+              </span>
+              <button onclick="removePlayer('${p.id}')" class="remove-player" type="button"
+                title="Remover jogador" aria-label="Remover ${esc(p.name)}">×</button>
             </div>
           `;
         }).join('')}
       </div>
     `
     : `
-      <div class="player-roster-empty">
-        <span class="empty-stamp">AINDA EM BRANCO</span>
-        <p>A roda ainda está vazia.</p>
-        <small>Cadastre os familiares para montar a partida.</small>
+      <div class="empty-roster">
+        <span class="file-stamp">ARQUIVO VAZIO</span>
+        <p>Ainda não há ninguém na roda.</p>
+        <small>Cadastre pelo menos três pessoas para começar.</small>
       </div>
     `;
 
   return `
     <section class="setup-screen animate-card">
-      <section class="hero club-hero">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-spark">✳</span> UM JOGO DE PERGUNTAS, SEGREDOS E BLEFES</div>
-          <h2>Quem está<br><span class="marker-word">blefando?</span></h2>
-          <p>Quase todo mundo recebe a mesma pergunta. Uma pessoa recebe outra. Respondam, desconfiem e descubram quem está fingindo.</p>
-          <div class="hero-meta">
-            <span>3–10 JOGADORES</span>
-            <span>1 ESPIÃO</span>
-            <span>UM SÓ APARELHO</span>
-          </div>
-          <div class="hero-footnote"><span class="hero-stamp">✦</span> A família inteira está sob suspeita.</div>
+      <section class="poster-hero">
+        <div class="poster-heading">
+          <span class="poster-kicker">UM JOGO DE SEGREDOS, SUSPEITAS E BLEFES</span>
+          <h2>CLUBE DO BLEFE<span>!</span></h2>
+          <p>DESENHA. CHUTA. ACERTA.</p>
         </div>
-        <div class="hero-mascot-stage">
-          <div class="hero-cast-label">ESCOLHA SEU PERSONAGEM</div>
-          <div class="hero-mascot-grid">
-            ${MASCOTS.map(mascotCard).join('')}
-          </div>
-          <div class="mascot-caption"><span>✳</span> Cada jogador escolhe o seu.</div>
+        <div class="poster-character-stage">
+          ${MASCOTS.map(mascotCard).join('')}
         </div>
       </section>
 
-      <section class="setup-workbench">
-        <section class="work-card player-entry-panel">
-          <div class="work-card-heading">
-            <div class="step-icon">01</div>
-            <div><span class="section-kicker">PRIMEIRO, SUA IDENTIDADE</span><h3>Entre para o clube</h3></div>
-          </div>
-          <label for="player-name-input" class="setup-field-label">COMO VAMOS TE CHAMAR?</label>
-          <div class="player-add-row">
-            <input
-              id="player-name-input"
-              type="text"
-              maxlength="18"
-              placeholder="Seu nome ou apelido..."
-              class="input-vintage"
-              autocomplete="off"
-              onkeydown="if(event.key==='Enter')addPlayer()"
-            >
-            <button onclick="addPlayer()" ${state.players.length >= 10 ? 'disabled' : ''} class="btn-vintage add-player-button" type="button">
-              ＋ ENTRAR
-            </button>
-          </div>
-          <div class="entry-note"><span>✦</span><span>Escolha um mascote acima antes de entrar. O próximo familiar pega o aparelho depois.</span></div>
-          <button onclick="openModal('modal-custom-q')" class="custom-question-link" type="button"><span>＋</span> Criar perguntas personalizadas</button>
-        </section>
+      <div class="lobby-heading">
+        <div>
+          <span class="dossier-kicker">ARQUIVO Nº 001 · JOGO DA FAMÍLIA</span>
+          <h2>QUEM VAI JOGAR?</h2>
+          <p>Escolha seu mascote e cadastre quem vai participar da rodada.</p>
+        </div>
+        <button onclick="openModal('modal-custom-q')" class="btn-vintage custom-question-button" type="button">
+          + NOVA PERGUNTA
+        </button>
+      </div>
 
-        <section class="work-card player-roster-panel">
-          <div class="roster-topline">
-            <div class="work-card-heading">
-              <div class="step-icon step-icon-sage">02</div>
-              <div><span class="section-kicker">A TURMA ESTÁ SE FORMando</span><h3>Quem está na roda?</h3></div>
+      <section class="lobby-panel">
+        <div class="setup-grid">
+          <section class="setup-field-card">
+            <div class="panel-title-row">
+              <span class="panel-number">01</span>
+              <div>
+                <h3>ENTRE PARA O CLUBE</h3>
+                <p>Escreva seu nome ou apelido.</p>
+              </div>
             </div>
-            <span class="roster-count">${state.players.length}<i>/10</i></span>
-          </div>
-          <div class="roster-status ${state.players.length >= 3 ? 'is-ready' : ''}">
-            <span class="status-dot"></span>
-            ${state.players.length < 3 ? 'FALTAM ' + (3 - state.players.length) + ' PARA COMEÇAR' : 'CLUBE PRONTO PARA JOGAR'}
-          </div>
-          ${playersHTML}
-          <button onclick="startNewRound()" ${state.players.length < 3 ? 'disabled' : ''} class="btn-vintage-ink start-game-button" type="button">
-            ${state.round ? 'INICIAR PRÓXIMA RODADA' : 'INICIAR PARTIDA'}
-            <span aria-hidden="true">↗</span>
-          </button>
-        </section>
+            <label for="player-name-input" class="field-label">NOME DO JOGADOR</label>
+            <div class="player-add-row">
+              <input id="player-name-input" type="text" maxlength="18"
+                placeholder="Ex.: Nick, Abraão, Ellen..." class="input-vintage"
+                autocomplete="off" onkeydown="if(event.key==='Enter')addPlayer()">
+              <button onclick="addPlayer()" ${state.players.length >= 10 ? 'disabled' : ''}
+                class="btn-vintage add-player-button" type="button">+ ENTRAR</button>
+            </div>
+            <p class="field-note">O aparelho passa de mão em mão. Cada pessoa verá apenas sua própria pergunta.</p>
+            <button onclick="openModal('modal-custom-q')" class="custom-question-link" type="button">
+              + Criar perguntas personalizadas
+            </button>
+          </section>
+
+          <section class="setup-field-card roster-card">
+            <div class="roster-head">
+              <div class="panel-title-row">
+                <span class="panel-number">02</span>
+                <div>
+                  <h3>MEMBROS NA RODA</h3>
+                  <p>Quem está participando desta partida.</p>
+                </div>
+              </div>
+              <span class="roster-count">${state.players.length}<i>/10</i></span>
+            </div>
+            <div class="roster-status ${state.players.length >= 3 ? 'is-ready' : ''}">
+              <span class="status-dot"></span>
+              ${state.players.length < 3 ? 'FALTAM ' + (3-state.players.length) + ' PARA COMEÇAR' : 'TODOS PRONTOS PARA JOGAR'}
+            </div>
+            ${playersHTML}
+            <button onclick="startNewRound()" ${state.players.length < 3 ? 'disabled' : ''}
+              class="btn-vintage-ink start-game-button" type="button">
+              ${state.round ? 'INICIAR PRÓXIMA RODADA' : 'INICIAR PARTIDA'} <span>↗</span>
+            </button>
+          </section>
+        </div>
       </section>
 
-      <section class="how-section">
-        <div class="section-heading">
-          <div><span class="section-kicker">QUATRO PASSOS. UMA PESSOA MENTINDO.</span><h3>Como a rodada funciona?</h3></div>
-          <span class="heading-doodle">desconfie de todo mundo ✎</span>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card feature-cream"><span class="feature-number">01</span><div class="feature-icon">◉</div><h4>Veja sua pergunta</h4><p>O celular passa de mão em mão. Cada pessoa vê seu próprio segredo.</p></article>
-          <article class="feature-card feature-yellow"><span class="feature-number">02</span><div class="feature-icon">✎</div><h4>Responda sem entregar</h4><p>Uma resposta curta pode esconder muita coisa.</p></article>
-          <article class="feature-card feature-coral"><span class="feature-number">03</span><div class="feature-icon">☷</div><h4>Debatam em família</h4><p>Leiam as respostas e tentem encontrar quem não se encaixa.</p></article>
-          <article class="feature-card feature-sage"><span class="feature-number">04</span><div class="feature-icon">✦</div><h4>Votem no suspeito</h4><p>Acertou o Espião? Pontos para os detetives!</p></article>
-        </div>
-      </section>
+      <div class="club-footnote">
+        <span>✦</span>
+        <p>3 A 10 JOGADORES · 1 ESPIÃO · PROIBIDO ESPIAR O DOSSIÊ ALHEIO</p>
+        <span>✦</span>
+      </div>
     </section>
   `;
 }

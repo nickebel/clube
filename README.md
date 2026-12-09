@@ -4,25 +4,18 @@
 
 Jogo presencial para 3 a 10 pessoas, usando um único aparelho que passa de mão em mão.
 
-## Direção visual
+## Identidade visual
 
-A interface foi reconstruída a partir da linguagem visual do projeto **Riscou!**: composição editorial, barra superior clara com contorno, tipografia arredondada, texturas discretas, cartões coloridos e sombras deslocadas. A paleta foi adaptada ao cartaz dos mascotes, com café, creme, mostarda, coral e verde-sálvia.
-
-O layout se adapta a computador, tablet e celular. Os três mascotes originais em SVG permanecem no código e podem ser escolhidos no cadastro.
+O visual do projeto segue o cartaz original dos três mascotes enviado: fundo marrom espresso, personagens em creme, traços espessos, tipografia condensada e textura vintage discreta. Não há paleta verde, coral ou multicolorida. A interface adapta essa identidade às telas de computador, tablet e celular.
 
 ## Arquivos
 
-- `index.html`: telas, mascotes, regras, perguntas e mecânicas do jogo.
-- `clube-do-blefe-design.css`: sistema visual responsivo carregado automaticamente pelo HTML.
-- `INTEGRAR-DESIGN-CLUBE-DO-BLEFE.txt`: nota sobre a integração do CSS.
+- `index.html`: telas, mascotes, regras, perguntas e mecânicas.
+- `clube-do-blefe-design.css`: visual responsivo com a identidade do cartaz.
 
 ## Publicação
 
-O GitHub Pages publica a branch `main` pela raiz do projeto:
-
-https://nickebel.github.io/clube/
-
-Mantenha `index.html` e `clube-do-blefe-design.css` na raiz do repositório.
+GitHub Pages: https://nickebel.github.io/clube/
 
 ## Funcionalidades
 
@@ -31,7 +24,7 @@ Mantenha `index.html` e `clube-do-blefe-design.css` na raiz do repositório.
 - Perguntas secretas diferentes para detetives e Espião.
 - Respostas individuais, debate e votação secreta.
 - Revelação do Espião e pontuação acumulada.
-- Banco de perguntas padrão e perguntas personalizadas.
+- Banco de perguntas e perguntas personalizadas.
 - Efeitos sonoros e confetes na revelação.
 
 A partida fica na memória da página e reinicia ao recarregar o navegador.
