@@ -368,3 +368,872 @@ footer span {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* ==========================================================================
+   DIREÇÃO DE ARTE — CARTAZ DO CLUBE DO BLEFE
+   Referência: personagens creme sobre café escuro, cartaz de animação vintage.
+   Esta camada é apenas visual; não interfere na lógica do jogo.
+   ========================================================================== */
+
+:root {
+  --bg-espresso: #453833;
+  --cream-main: #efe3d3;
+  --cream-dark: #dfcbb3;
+  --sepia-shadow: #c9b299;
+  --ink-dark: #2a211f;
+  --poster-line: #f2e6d6;
+}
+
+/* Fundo mais fiel ao cartaz: café fosco, sem gradientes chamativos. */
+html,
+body {
+  background-color: var(--bg-espresso) !important;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100svh;
+  align-items: center;
+  padding: clamp(12px, 2vw, 28px) !important;
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(239, 227, 211, .035), transparent 70%) !important;
+  color: var(--ink-dark);
+  line-height: 1.45;
+}
+
+body::before {
+  opacity: .018 !important;
+}
+
+body::after {
+  background: radial-gradient(ellipse at center, transparent 64%, rgba(24, 16, 13, .28) 100%) !important;
+}
+
+header,
+#app-container,
+footer {
+  width: min(100%, 1120px) !important;
+  max-width: 1120px !important;
+}
+
+header {
+  margin: 0 auto clamp(15px, 2vw, 25px) !important;
+  padding: 0 clamp(2px, .5vw, 6px);
+}
+
+header h1 {
+  font-size: clamp(1.45rem, 3vw, 2.35rem) !important;
+  letter-spacing: .065em !important;
+  color: var(--cream-main) !important;
+  text-shadow: 3px 3px 0 var(--ink-dark), 0 0 18px rgba(239, 227, 211, .08) !important;
+}
+
+#header-logo-mascot {
+  width: clamp(48px, 6vw, 68px) !important;
+  height: clamp(48px, 6vw, 68px) !important;
+  filter: drop-shadow(2px 3px 0 var(--ink-dark));
+}
+
+#header-round-badge {
+  border-radius: 3px !important;
+  letter-spacing: .11em;
+  font-size: 10px !important;
+  box-shadow: 2px 2px 0 var(--ink-dark);
+}
+
+header .btn-vintage {
+  border-radius: 4px !important;
+  min-width: 44px;
+  min-height: 44px;
+  box-shadow: 3px 3px 0 var(--ink-dark) !important;
+}
+
+#app-container {
+  flex: 1 0 auto;
+  justify-content: center;
+  margin: 0 auto !important;
+  padding: 0 2px 5px;
+}
+
+#app-container > section {
+  width: 100%;
+  margin-inline: auto;
+}
+
+#app-container .vintage-card-double:not(.setup-screen) {
+  width: min(100%, 790px);
+  margin-inline: auto;
+  padding: clamp(20px, 3vw, 34px) !important;
+  border: 3px solid var(--ink-dark) !important;
+  border-radius: 8px !important;
+  background-color: var(--cream-main) !important;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(70, 48, 33, .018) 0 1px, transparent 1px 5px) !important;
+  box-shadow:
+    7px 7px 0 var(--ink-dark),
+    inset 0 0 0 2px var(--cream-main),
+    inset 0 0 0 4px var(--ink-dark) !important;
+}
+
+/* O lobby assume o formato de um cartaz editorial. */
+.setup-screen {
+  width: 100%;
+  max-width: none !important;
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 38px) !important;
+  overflow: hidden;
+  border: 4px solid var(--ink-dark) !important;
+  border-radius: 8px !important;
+  background-color: var(--cream-main) !important;
+  background-image:
+    linear-gradient(135deg, rgba(255,255,255,.2), transparent 42%),
+    repeating-linear-gradient(0deg, rgba(70,48,33,.02) 0 1px, transparent 1px 5px) !important;
+  box-shadow:
+    8px 8px 0 var(--ink-dark),
+    inset 0 0 0 2px var(--cream-main),
+    inset 0 0 0 5px var(--ink-dark) !important;
+  color: var(--ink-dark);
+}
+
+.setup-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 0 clamp(15px, 2vw, 23px);
+  border-bottom: 3px solid var(--ink-dark);
+}
+
+.setup-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ink-dark);
+  color: var(--cream-main);
+  padding: 5px 10px;
+  margin-bottom: 9px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.3;
+}
+
+.setup-title {
+  margin: 0;
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  line-height: .98;
+  letter-spacing: .045em;
+  color: var(--ink-dark);
+  text-shadow: 2px 2px 0 rgba(201, 178, 153, .55);
+}
+
+.setup-tagline {
+  margin: 8px 0 0;
+  font-family: 'Courier Prime', monospace;
+  font-size: clamp(11px, 1.2vw, 13px);
+  font-weight: 700;
+  letter-spacing: .045em;
+}
+
+.custom-question-button {
+  flex: 0 0 auto;
+  min-height: 42px;
+  border-radius: 4px !important;
+  border-width: 2px !important;
+  padding: 10px 13px !important;
+  font-size: 12px;
+}
+
+/* Faixa principal dos três personagens: leitura de cartaz, como a referência. */
+.mascot-picker-section {
+  margin: clamp(17px, 2.4vw, 26px) 0 clamp(18px, 2.6vw, 28px);
+}
+
+.setup-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 12px;
+}
+
+.setup-step {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  background: var(--ink-dark);
+  color: var(--cream-main);
+  border: 2px solid var(--ink-dark);
+  border-radius: 50%;
+  font-family: 'Anton', sans-serif;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.setup-section-heading h3 {
+  margin: 0;
+  font-family: 'Anton', 'Oswald', sans-serif;
+  font-size: clamp(14px, 1.6vw, 18px);
+  letter-spacing: .055em;
+  line-height: 1.1;
+  color: var(--ink-dark);
+}
+
+.setup-section-heading p {
+  margin: 3px 0 0;
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  color: rgba(42, 33, 31, .72);
+}
+
+.mascot-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(5px, 1.2vw, 14px);
+  padding: clamp(10px, 2vw, 20px);
+  border: 3px solid var(--ink-dark);
+  outline: 2px solid var(--cream-main);
+  outline-offset: -7px;
+  background: #453833;
+  box-shadow: 5px 5px 0 var(--ink-dark);
+}
+
+.mascot-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: 0;
+  gap: 4px;
+  padding: clamp(8px, 1.4vw, 15px) 5px 9px;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  color: var(--cream-main) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  cursor: pointer;
+  transition: background-color .16s ease, outline-color .16s ease, filter .16s ease !important;
+}
+
+.mascot-option + .mascot-option {
+  border-left: 1px solid rgba(239, 227, 211, .23) !important;
+}
+
+.mascot-option:hover {
+  background: rgba(239, 227, 211, .07) !important;
+  filter: brightness(1.1);
+}
+
+.mascot-option.is-selected {
+  outline: 2px solid var(--cream-main);
+  outline-offset: -3px;
+  background: rgba(239, 227, 211, .1) !important;
+}
+
+.mascot-figure {
+  display: block;
+  width: clamp(92px, 15vw, 174px);
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 3px;
+  filter: drop-shadow(2px 3px 0 rgba(15, 10, 8, .55));
+}
+
+.mascot-figure svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mascot-option-name {
+  display: block;
+  max-width: 100%;
+  color: var(--cream-main);
+  font-family: 'Anton', 'Oswald', sans-serif;
+  font-size: clamp(11px, 1.5vw, 19px);
+  line-height: 1.05;
+  text-align: center;
+  letter-spacing: .055em;
+  overflow-wrap: anywhere;
+  text-shadow: 2px 2px 0 var(--ink-dark);
+}
+
+.mascot-option-desc {
+  display: block;
+  max-width: 100%;
+  min-height: 1.25em;
+  color: rgba(239, 227, 211, .72);
+  font-family: 'Courier Prime', monospace;
+  font-size: clamp(9px, .9vw, 11px);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.mascot-selected-mark {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 7px;
+  color: var(--cream-main);
+  border: 1px solid rgba(239, 227, 211, .45);
+  font-family: 'Oswald', sans-serif;
+  font-size: 9px;
+  letter-spacing: .13em;
+}
+
+.mascot-option.is-selected .mascot-selected-mark {
+  color: var(--ink-dark);
+  background: var(--cream-main);
+  border-color: var(--cream-main);
+}
+
+/* Cadastro e lista ficam lado a lado no computador; empilham no celular. */
+.setup-lower-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: stretch;
+  gap: clamp(13px, 2vw, 22px);
+}
+
+.player-entry-panel,
+.player-roster-panel {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 20px);
+  background: rgba(223, 203, 179, .55);
+  border: 2px solid rgba(42, 33, 31, .88);
+  box-shadow: 3px 3px 0 rgba(42, 33, 31, .82);
+}
+
+.player-entry-panel .setup-section-heading,
+.player-roster-panel .setup-section-heading {
+  margin-bottom: 17px;
+}
+
+.setup-field-label {
+  display: block;
+  margin: 0 0 7px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .11em;
+}
+
+.player-add-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.player-add-row .input-vintage {
+  min-width: 0;
+  min-height: 48px;
+  border: 2px solid var(--ink-dark) !important;
+  border-radius: 4px !important;
+  background: #fbf5ec !important;
+  box-shadow: inset 2px 2px 0 rgba(42, 33, 29, .12) !important;
+}
+
+.add-player-button {
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: 10px 14px !important;
+  border-radius: 4px !important;
+}
+
+.entry-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(42, 33, 31, .4);
+  color: rgba(42, 33, 31, .78);
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.entry-note-star {
+  color: #735b45;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.roster-topline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.roster-heading {
+  min-width: 0;
+}
+
+.roster-count {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border: 2px solid var(--ink-dark);
+  background: var(--cream-main);
+  font-family: 'Anton', sans-serif;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.roster-count i {
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  font-style: normal;
+  opacity: .6;
+}
+
+.roster-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: -3px 0 12px 45px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .11em;
+  color: rgba(42, 33, 31, .7);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9a8064;
+  box-shadow: 0 0 0 2px rgba(154, 128, 100, .18);
+}
+
+.roster-status.is-ready {
+  color: #3d5a3e;
+}
+
+.roster-status.is-ready .status-dot {
+  background: #54734d;
+  box-shadow: 0 0 0 2px rgba(84, 115, 77, .18);
+}
+
+.player-roster-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 230px;
+  overflow: auto;
+  padding: 2px 4px 5px 2px;
+}
+
+.player-roster-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 7px;
+  border: 1.5px solid var(--ink-dark);
+  background: #efe3d3;
+  box-shadow: 2px 2px 0 var(--ink-dark);
+}
+
+.player-roster-avatar {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+}
+
+.player-roster-avatar svg {
+  width: 100%;
+  height: 100%;
+}
+
+.player-roster-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.player-roster-copy strong {
+  font-family: 'Anton', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-roster-copy span {
+  color: rgba(42, 33, 31, .68);
+  font-family: 'Oswald', sans-serif;
+  font-size: 9px;
+  letter-spacing: .035em;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-remove {
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+  border: 1.5px solid var(--ink-dark);
+  border-radius: 2px;
+  background: var(--cream-dark);
+  color: var(--ink-dark);
+  font-family: 'Oswald', sans-serif;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.player-remove:hover {
+  background: var(--ink-dark);
+  color: var(--cream-main);
+}
+
+.player-roster-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 105px;
+  padding: 14px;
+  border: 1px dashed rgba(42, 33, 31, .55);
+  background: rgba(239, 227, 211, .45);
+  text-align: center;
+}
+
+.empty-stamp {
+  display: inline-block;
+  padding: 3px 8px;
+  border: 1px solid var(--ink-dark);
+  transform: rotate(-2deg);
+  font-family: 'Anton', sans-serif;
+  font-size: 10px;
+  letter-spacing: .1em;
+}
+
+.player-roster-empty p {
+  margin: 8px 0 2px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.player-roster-empty small {
+  color: rgba(42, 33, 31, .68);
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+}
+
+.start-game-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 53px;
+  margin-top: 14px;
+  padding: 12px 16px !important;
+  border-radius: 4px !important;
+  font-size: clamp(15px, 1.5vw, 19px);
+  letter-spacing: .075em;
+  box-shadow: 4px 4px 0 var(--sepia-shadow) !important;
+}
+
+.start-game-button span {
+  font-family: 'Oswald', sans-serif;
+  font-size: 22px;
+}
+
+.btn-vintage,
+.btn-vintage-ink {
+  border-radius: 4px !important;
+  border-width: 2px !important;
+  letter-spacing: .07em !important;
+}
+
+.btn-vintage {
+  background: linear-gradient(180deg, #f7efe4, #e5d5c1) !important;
+  box-shadow: 3px 3px 0 var(--ink-dark) !important;
+}
+
+.btn-vintage-ink {
+  background: linear-gradient(180deg, #392d29, #251c19) !important;
+  color: var(--cream-main) !important;
+  box-shadow: 4px 4px 0 var(--sepia-shadow) !important;
+}
+
+.input-vintage {
+  border-radius: 4px !important;
+  border-width: 2px !important;
+  background: #fbf5ec !important;
+}
+
+/* Telas da rodada: um palco central com personagem em tamanho de cartaz. */
+.stage-mascot {
+  width: clamp(120px, 19vw, 190px) !important;
+  height: clamp(120px, 19vw, 190px) !important;
+  margin-inline: auto;
+}
+
+.role-mascot {
+  width: clamp(72px, 10vw, 100px) !important;
+  height: clamp(72px, 10vw, 100px) !important;
+}
+
+#app-container .animate-rubber svg,
+#app-container .sticker-mascot {
+  filter: drop-shadow(2px 3px 0 rgba(42, 33, 29, .18));
+}
+
+#app-container .ribbon-banner {
+  border-radius: 2px !important;
+  padding: 5px 18px !important;
+  letter-spacing: .12em;
+}
+
+#app-container .rounded-xl,
+#app-container .rounded-2xl {
+  border-radius: 5px !important;
+}
+
+#app-container .bg-\[\#DFCBB2\] {
+  background-color: var(--cream-dark);
+}
+
+footer {
+  margin: clamp(18px, 2.5vw, 28px) auto 0 !important;
+}
+
+footer span {
+  padding: 6px 12px !important;
+  border-radius: 2px !important;
+  letter-spacing: .08em;
+  line-height: 1.5;
+  box-shadow: 2px 2px 0 rgba(20, 14, 12, .4);
+}
+
+/* Tablet: conserva a composição em faixas, mas dá mais respiro aos blocos. */
+@media (min-width: 700px) and (max-width: 1023px) {
+  body {
+    padding: 20px !important;
+  }
+
+  #app-container {
+    max-width: 900px !important;
+  }
+
+  .setup-screen {
+    padding: 25px !important;
+  }
+
+  .mascot-figure {
+    width: clamp(115px, 17vw, 155px);
+  }
+
+  .setup-lower-grid {
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    gap: 13px;
+  }
+
+  .player-roster-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Celular: mascotes lado a lado, cadastro e lista em coluna, botões grandes. */
+@media (max-width: 699px) {
+  body {
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)) !important;
+  }
+
+  header {
+    margin-bottom: 14px !important;
+  }
+
+  header h1 {
+    font-size: clamp(1.25rem, 5vw, 1.65rem) !important;
+  }
+
+  #app-container {
+    width: 100% !important;
+  }
+
+  .setup-screen {
+    padding: 16px !important;
+    border-width: 3px !important;
+    box-shadow:
+      5px 5px 0 var(--ink-dark),
+      inset 0 0 0 2px var(--cream-main),
+      inset 0 0 0 4px var(--ink-dark) !important;
+  }
+
+  .setup-heading {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .setup-title {
+    font-size: clamp(1.75rem, 8vw, 2.35rem);
+  }
+
+  .custom-question-button {
+    max-width: 130px;
+    white-space: normal;
+    text-align: center;
+    padding: 8px !important;
+    font-size: 10px;
+  }
+
+  .setup-section-heading {
+    gap: 8px;
+  }
+
+  .setup-step {
+    width: 29px;
+    height: 29px;
+    flex-basis: 29px;
+    font-size: 14px;
+  }
+
+  .mascot-picker {
+    gap: 2px;
+    padding: 8px 5px;
+    outline-offset: -5px;
+    box-shadow: 3px 3px 0 var(--ink-dark);
+  }
+
+  .mascot-option {
+    padding: 8px 3px 7px;
+    gap: 4px;
+  }
+
+  .mascot-option + .mascot-option {
+    border-left-width: 1px !important;
+  }
+
+  .mascot-figure {
+    width: clamp(76px, 25vw, 112px);
+  }
+
+  .mascot-option-name {
+    font-size: clamp(9px, 2.8vw, 13px);
+    min-height: 2.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mascot-option-desc {
+    display: none;
+  }
+
+  .mascot-selected-mark {
+    padding: 2px 3px;
+    margin-top: 2px;
+    font-size: 7px;
+    letter-spacing: .06em;
+  }
+
+  .setup-lower-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .player-entry-panel,
+  .player-roster-panel {
+    padding: 13px;
+  }
+
+  .player-roster-grid {
+    grid-template-columns: 1fr;
+    max-height: 240px;
+  }
+
+  .roster-status {
+    margin-left: 37px;
+  }
+
+  .player-add-row {
+    gap: 7px;
+  }
+
+  .add-player-button {
+    padding: 9px 10px !important;
+    font-size: 12px;
+  }
+
+  .entry-note {
+    font-size: 10px;
+  }
+
+  #app-container .vintage-card-double:not(.setup-screen) {
+    padding: 18px !important;
+    box-shadow:
+      5px 5px 0 var(--ink-dark),
+      inset 0 0 0 2px var(--cream-main),
+      inset 0 0 0 4px var(--ink-dark) !important;
+  }
+
+  .stage-mascot {
+    width: clamp(112px, 40vw, 150px) !important;
+    height: clamp(112px, 40vw, 150px) !important;
+  }
+
+  .role-mascot {
+    width: 68px !important;
+    height: 68px !important;
+  }
+
+  footer span {
+    font-size: 9px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .setup-screen {
+    padding: 12px !important;
+  }
+
+  .mascot-figure {
+    width: 78px;
+  }
+
+  .mascot-option-name {
+    font-size: 9px;
+  }
+
+  .mascot-selected-mark {
+    font-size: 6px;
+  }
+
+  .custom-question-button {
+    max-width: 108px;
+  }
+
+  .player-add-row {
+    flex-direction: column;
+  }
+
+  .add-player-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-option,
+  .btn-vintage,
+  .btn-vintage-ink {
+    transition: none !important;
+  }
+}
