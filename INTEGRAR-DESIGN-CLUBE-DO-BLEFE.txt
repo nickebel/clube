@@ -1,10 +1,11 @@
-COMO APLICAR O NOVO DESIGN
+INTEGRAÇÃO DO DESIGN — CLUBE DO BLEFE
 
-1. Coloque o arquivo `clube-do-blefe-design.css` na mesma pasta do `index.html`.
-2. No `index.html`, dentro de <head>, adicione esta linha logo depois do </style> que já existe:
+O arquivo index.html já está configurado para carregar automaticamente
+clube-do-blefe-design.css. Mantenha os dois arquivos na raiz do repositório,
+na mesma pasta.
 
-<link rel="stylesheet" href="clube-do-blefe-design.css">
+Para executar, abra index.html no navegador ou publique o repositório com
+GitHub Pages.
 
-3. Salve e atualize o site. Se o navegador mantiver o visual antigo, faça uma atualização forçada (Ctrl + F5).
-
-O arquivo é apenas uma camada de CSS: não substitui nem altera o JavaScript, as regras, as perguntas, o placar ou os SVGs dos três mascotes.
+A folha CSS altera apenas a apresentação visual. As mecânicas do jogo são
+implementadas no JavaScript do index.html.
