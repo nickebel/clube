@@ -93,25 +93,203 @@
 
 const MASCOTS = [
   {
-    "id": "lupa",
-    "name": "INSPETOR LUPA",
-    "roleTag": "DETETIVE",
-    "desc": "Sempre de olho nas pistas",
-    "svg": "<svg viewBox=\"0 0 180 180\" class=\"w-full h-full overflow-visible\">\n  <!-- Contorno externo estilo adesivo recortado -->\n  <g stroke=\"#EFE3D3\" stroke-width=\"11\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n    <ellipse cx=\"90\" cy=\"164\" rx=\"52\" ry=\"9\" fill=\"#2A211F\"/>\n    <path d=\"M76 116 Q66 138 60 154 L46 154 Q34 154 34 162 L68 162 L82 118 Z\"/>\n    <path d=\"M100 116 Q110 138 116 154 L134 154 Q144 154 144 162 L108 162 L94 118 Z\"/>\n    <circle cx=\"88\" cy=\"78\" r=\"38\"/>\n    <rect x=\"114\" y=\"102\" width=\"14\" height=\"36\" rx=\"7\" transform=\"rotate(-38 114 102)\"/>\n    <path d=\"M52 72 Q26 68 30 44 L44 40 L48 52 L38 56 Q38 64 52 64 Z\"/>\n    <ellipse cx=\"76\" cy=\"34\" rx=\"34\" ry=\"11\" transform=\"rotate(-14 76 34)\"/>\n    <path d=\"M54 36 L60 15 Q76 11 92 17 L96 32 Z\" transform=\"rotate(-14 76 34)\"/>\n    <path d=\"M124 72 Q148 74 146 98 L134 102 L130 92 L138 88 Q138 80 124 80 Z\"/>\n    <rect x=\"122\" y=\"94\" width=\"26\" height=\"32\" rx=\"3\" transform=\"rotate(10 122 94)\"/>\n  </g>\n\n  <!-- Sombra do chão -->\n  <ellipse cx=\"90\" cy=\"164\" rx=\"52\" ry=\"8\" fill=\"#2A211F\"/>\n\n  <!-- Pernas de borracha e sapatos -->\n  <path d=\"M77 114 Q67 136 61 154\" stroke=\"#2A211F\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M99 114 Q109 136 115 154\" stroke=\"#2A211F\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/>\n  <!-- Sapato Esquerdo -->\n  <path d=\"M66 152 C66 146, 54 146, 48 150 C38 152, 34 157, 36 162 L68 162 C70 158, 69 154, 66 152 Z\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n  <path d=\"M37 159 L67 159\" stroke=\"#C9B299\" stroke-width=\"3\"/>\n  <!-- Sapato Direito -->\n  <path d=\"M110 152 C110 146, 122 146, 128 150 C138 152, 142 157, 140 162 L108 162 C106 158, 107 154, 110 152 Z\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n  <path d=\"M109 159 L139 159\" stroke=\"#C9B299\" stroke-width=\"3\"/>\n\n  <!-- Cabo da Lupa -->\n  <g transform=\"rotate(-38 114 102)\">\n    <rect x=\"114\" y=\"102\" width=\"14\" height=\"36\" rx=\"7\" fill=\"#C9B299\" stroke=\"#2A211F\" stroke-width=\"3.5\"/>\n    <rect x=\"113\" y=\"101\" width=\"16\" height=\"8\" rx=\"3\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3\"/>\n  </g>\n\n  <!-- Braço Direito segurando bloquinho -->\n  <path d=\"M123 73 Q146 75 144 98\" stroke=\"#2A211F\" stroke-width=\"7.5\" fill=\"none\" stroke-linecap=\"round\"/>\n  <!-- Bloquinho de anotações -->\n  <g transform=\"rotate(10 122 94)\">\n    <rect x=\"122\" y=\"94\" width=\"26\" height=\"32\" rx=\"3\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3.5\"/>\n    <line x1=\"127\" y1=\"103\" x2=\"143\" y2=\"103\" stroke=\"#2A211F\" stroke-width=\"2\"/>\n    <line x1=\"127\" y1=\"110\" x2=\"143\" y2=\"110\" stroke=\"#2A211F\" stroke-width=\"2\"/>\n    <line x1=\"127\" y1=\"117\" x2=\"138\" y2=\"117\" stroke=\"#2A211F\" stroke-width=\"2\"/>\n    <path d=\"M126 91 L126 96 M132 91 L132 96 M138 91 L138 96 M144 91 L144 96\" stroke=\"#2A211F\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n  </g>\n  <!-- Luva Direita -->\n  <ellipse cx=\"143\" cy=\"103\" rx=\"8\" ry=\"7\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3\"/>\n\n  <!-- Aro e Lente da Lupa -->\n  <circle cx=\"88\" cy=\"78\" r=\"38\" fill=\"#C9B299\" stroke=\"#2A211F\" stroke-width=\"4\"/>\n  <circle cx=\"88\" cy=\"78\" r=\"30\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3.5\"/>\n  <!-- Brilho retrô na lente -->\n  <path d=\"M67 66 A22 22 0 0 1 82 54\" stroke=\"#FFFFFF\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/>\n\n  <!-- Rosto Desconfiado (Olhos Pie-Cut + Sobrancelhas) -->\n  <ellipse cx=\"79\" cy=\"77\" rx=\"7.5\" ry=\"9\" fill=\"#FFFFFF\" stroke=\"#2A211F\" stroke-width=\"2.8\"/>\n  <ellipse cx=\"97\" cy=\"77\" rx=\"7.5\" ry=\"9\" fill=\"#FFFFFF\" stroke=\"#2A211F\" stroke-width=\"2.8\"/>\n  <!-- Pupilas Pie-Cut -->\n  <path d=\"M81 77 L85 74 A4.5 4.5 0 1 0 85 80 Z\" fill=\"#2A211F\"/>\n  <path d=\"M99 77 L103 74 A4.5 4.5 0 1 0 103 80 Z\" fill=\"#2A211F\"/>\n  <!-- Pálpebra desconfiada -->\n  <line x1=\"70\" y1=\"71\" x2=\"87\" y2=\"73\" stroke=\"#2A211F\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  <line x1=\"89\" y1=\"73\" x2=\"106\" y2=\"70\" stroke=\"#2A211F\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  <!-- Sobrancelhas -->\n  <path d=\"M70 64 Q79 66 86 63\" stroke=\"#2A211F\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M91 64 Q99 60 106 63\" stroke=\"#2A211F\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/>\n  <!-- Boca investigativa -->\n  <path d=\"M82 94 Q89 91 96 95\" stroke=\"#2A211F\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>\n\n  <!-- Braço Esquerdo tocando o chapéu -->\n  <path d=\"M51 73 Q27 69 32 45\" stroke=\"#2A211F\" stroke-width=\"7.5\" fill=\"none\" stroke-linecap=\"round\"/>\n  <!-- Luva Esquerda -->\n  <g transform=\"translate(33, 43) rotate(-15)\">\n    <ellipse cx=\"0\" cy=\"0\" rx=\"10\" ry=\"8\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3\"/>\n    <line x1=\"-3\" y1=\"-3\" x2=\"-3\" y2=\"2\" stroke=\"#2A211F\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n    <line x1=\"2\" y1=\"-3\" x2=\"2\" y2=\"2\" stroke=\"#2A211F\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- Chapéu Fedora Inclinado -->\n  <g transform=\"translate(74, 34) rotate(-16)\">\n    <ellipse cx=\"0\" cy=\"4\" rx=\"34\" ry=\"10\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3.5\"/>\n    <path d=\"M-21 3 L-15 -16 Q0 -21 15 -16 L21 3 Z\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M-19 -2 L19 -2\" stroke=\"#2A211F\" stroke-width=\"5\"/>\n    <path d=\"M-10 -15 Q0 -11 10 -15\" stroke=\"#2A211F\" stroke-width=\"2.5\" fill=\"none\"/>\n  </g>\n</svg>"
+    id: "lupa",
+    name: "INSPETOR LUPA",
+    roleTag: "DETETIVE",
+    desc: "Sempre de olho nas pistas",
+    svg: `
+      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inspetor Lupa, detetive com cabeça de lupa, chapéu e bloquinho">
+        <ellipse cx="121" cy="222" rx="91" ry="9" fill="#2A211F"/>
+
+        <!-- pernas de borracha -->
+        <path d="M105 171 C91 187 78 198 63 211" fill="none" stroke="#EFE3D3" stroke-width="25" stroke-linecap="round"/>
+        <path d="M105 171 C91 187 78 198 63 211" fill="none" stroke="#2A211F" stroke-width="14" stroke-linecap="round"/>
+        <path d="M143 170 C152 187 160 198 174 210" fill="none" stroke="#EFE3D3" stroke-width="25" stroke-linecap="round"/>
+        <path d="M143 170 C152 187 160 198 174 210" fill="none" stroke="#2A211F" stroke-width="14" stroke-linecap="round"/>
+
+        <!-- sapatos grandes -->
+        <path d="M63 203 C48 195 28 199 19 213 C13 225 24 231 43 231 L86 229 C91 219 83 209 63 203Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M21 222 Q45 228 83 222" fill="none" stroke="#C9B299" stroke-width="4" stroke-linecap="round"/>
+        <path d="M174 203 C190 195 211 199 220 213 C226 225 215 231 196 231 L153 229 C148 219 156 209 174 203Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M156 222 Q194 228 218 222" fill="none" stroke="#C9B299" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- corpo escuro e braços -->
+        <path d="M91 128 C72 139 66 161 73 190 Q119 211 166 188 C173 159 164 137 145 126Z" fill="#2A211F" stroke="#EFE3D3" stroke-width="15" stroke-linejoin="round"/>
+        <path d="M80 145 C58 151 50 166 47 184" fill="none" stroke="#EFE3D3" stroke-width="24" stroke-linecap="round"/>
+        <path d="M80 145 C58 151 50 166 47 184" fill="none" stroke="#2A211F" stroke-width="13" stroke-linecap="round"/>
+        <path d="M157 140 C178 145 188 159 190 177" fill="none" stroke="#EFE3D3" stroke-width="24" stroke-linecap="round"/>
+        <path d="M157 140 C178 145 188 159 190 177" fill="none" stroke="#2A211F" stroke-width="13" stroke-linecap="round"/>
+
+        <!-- bloquinho de anotações -->
+        <g transform="rotate(9 192 180)">
+          <rect x="170" y="153" width="43" height="58" rx="4" fill="#EFE3D3" stroke="#2A211F" stroke-width="5"/>
+          <path d="M177 165 H204 M177 176 H204 M177 187 H199 M177 198 H195" fill="none" stroke="#2A211F" stroke-width="3" stroke-linecap="round"/>
+          <path d="M177 150 V158 M186 150 V158 M195 150 V158 M204 150 V158" stroke="#2A211F" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <!-- mão segurando o bloquinho -->
+        <path d="M183 178 C176 173 171 180 173 188 C174 197 183 202 192 197 C200 193 199 182 191 178Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="4"/>
+        <path d="M180 185 Q187 190 194 185 M181 192 Q187 197 193 192" fill="none" stroke="#C9B299" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- cabeça: aro da lupa -->
+        <circle cx="111" cy="103" r="65" fill="#C9B299" stroke="#EFE3D3" stroke-width="16"/>
+        <circle cx="111" cy="103" r="65" fill="#C9B299" stroke="#2A211F" stroke-width="6"/>
+        <circle cx="111" cy="103" r="53" fill="#EFE3D3" stroke="#2A211F" stroke-width="5"/>
+        <path d="M72 72 Q88 54 104 52" fill="none" stroke="#FFF9F0" stroke-width="6" stroke-linecap="round"/>
+
+        <!-- expressão desconfiada -->
+        <path d="M75 91 Q91 88 101 94" fill="none" stroke="#2A211F" stroke-width="5" stroke-linecap="round"/>
+        <path d="M121 94 Q137 85 151 89" fill="none" stroke="#2A211F" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="91" cy="111" rx="11" ry="14" fill="#FFFDF8" stroke="#2A211F" stroke-width="3"/>
+        <ellipse cx="135" cy="111" rx="11" ry="14" fill="#FFFDF8" stroke="#2A211F" stroke-width="3"/>
+        <ellipse cx="94" cy="113" rx="4.5" ry="7" fill="#2A211F"/>
+        <ellipse cx="131" cy="113" rx="4.5" ry="7" fill="#2A211F"/>
+        <path d="M94 146 Q111 139 128 146" fill="none" stroke="#2A211F" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M69 110 Q65 124 70 134 M153 109 Q157 123 151 133" fill="none" stroke="#C9B299" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- braço levantado e luva na aba do chapéu -->
+        <path d="M76 79 C53 68 43 52 49 34" fill="none" stroke="#EFE3D3" stroke-width="23" stroke-linecap="round"/>
+        <path d="M76 79 C53 68 43 52 49 34" fill="none" stroke="#2A211F" stroke-width="5" stroke-linecap="round"/>
+        <path d="M44 37 C31 36 23 26 29 17 C34 8 45 10 50 20 C48 8 60 4 67 12 C73 20 66 31 59 37 C70 35 77 43 72 51 C67 60 53 54 44 47Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M34 25 Q42 29 47 23 M48 37 Q57 41 63 34" fill="none" stroke="#C9B299" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- chapéu fedora inclinado -->
+        <g transform="rotate(-17 78 37)">
+          <path d="M28 45 Q50 35 76 35 Q102 35 128 46 Q131 51 122 55 Q78 63 34 55 Q23 52 28 45Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M48 42 L56 13 Q73 -1 92 13 L108 42 Q78 52 48 42Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M51 34 Q76 27 103 35" fill="none" stroke="#2A211F" stroke-width="8"/>
+          <path d="M61 12 Q75 19 89 12" fill="none" stroke="#C9B299" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </svg>
+    `
   },
   {
-    "id": "espiao",
-    "name": "O ESPIÃO",
-    "roleTag": "IMPOSTOR",
-    "desc": "Mestre do disfarce e do blefe",
-    "svg": "<svg viewBox=\"0 0 180 180\" class=\"w-full h-full overflow-visible\">\n  <!-- Contorno externo estilo adesivo recortado -->\n  <g stroke=\"#EFE3D3\" stroke-width=\"11\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n    <ellipse cx=\"90\" cy=\"164\" rx=\"54\" ry=\"9\" fill=\"#2A211F\"/>\n    <path d=\"M74 128 Q66 144 62 154 L42 154 Q34 154 34 162 L68 162 L80 128 Z\"/>\n    <path d=\"M106 128 Q114 144 118 154 L138 154 Q146 154 146 162 L112 162 L100 128 Z\"/>\n    <path d=\"M56 66 L44 126 L136 126 L124 66 Z\"/>\n    <path d=\"M44 74 L64 60 L116 60 L136 74 L122 86 L58 86 Z\"/>\n    <circle cx=\"90\" cy=\"54\" r=\"24\"/>\n    <ellipse cx=\"90\" cy=\"40\" rx=\"44\" ry=\"11\"/>\n    <path d=\"M62 40 L68 14 Q90 8 112 14 L118 40 Z\"/>\n  </g>\n\n  <!-- Sombra do chão -->\n  <ellipse cx=\"90\" cy=\"164\" rx=\"54\" ry=\"8\" fill=\"#2A211F\"/>\n\n  <!-- Pernas e Sapatos -->\n  <path d=\"M75 126 Q67 142 63 154\" stroke=\"#2A211F\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M105 126 Q113 142 117 154\" stroke=\"#2A211F\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M66 152 C66 146, 54 146, 48 150 C38 152, 34 157, 36 162 L68 162 C70 158, 69 154, 66 152 Z\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n  <path d=\"M114 152 C114 146, 126 146, 132 150 C142 152, 146 157, 144 162 L112 162 C110 158, 111 154, 114 152 Z\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n\n  <!-- Sobretudo Creme -->\n  <path d=\"M58 68 L46 128 L88 128 L88 76 Z\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n  <path d=\"M122 68 L134 128 L88 128 L88 76 Z\" fill=\"#DFCBB2\" stroke=\"#2A211F\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n  <!-- Botões do Sobretudo -->\n  <circle cx=\"96\" cy=\"98\" r=\"3.5\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"2.5\"/>\n  <circle cx=\"96\" cy=\"113\" r=\"3.5\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"2.5\"/>\n\n  <!-- Braço direito no bolso -->\n  <path d=\"M123 76 Q142 94 126 112 L114 108\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n  <line x1=\"108\" y1=\"108\" x2=\"122\" y2=\"112\" stroke=\"#2A211F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n\n  <!-- Gola Levantada Misteriosa -->\n  <polygon points=\"62,56 44,72 64,86 78,68\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n  <polygon points=\"118,56 136,72 116,86 102,68\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n\n  <!-- Rosto Sombreado em Marrom Escuro (#2A211F) -->\n  <circle cx=\"90\" cy=\"54\" r=\"22\" fill=\"#2A211F\"/>\n  <!-- Olhos estreitos brilhando em creme -->\n  <path d=\"M74 51 Q81 56 87 51 Q81 47 74 51 Z\" fill=\"#EFE3D3\"/>\n  <path d=\"M93 51 Q99 56 106 51 Q99 47 93 51 Z\" fill=\"#EFE3D3\"/>\n  <circle cx=\"81\" cy=\"51\" r=\"2.2\" fill=\"#2A211F\"/>\n  <circle cx=\"99\" cy=\"51\" r=\"2.2\" fill=\"#2A211F\"/>\n\n  <!-- Braço Esquerdo e Mão fazendo \"SHHH\" -->\n  <path d=\"M56 76 Q42 96 66 102 L82 90\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n  <!-- Luva com dedo indicador na frente da boca -->\n  <ellipse cx=\"89\" cy=\"84\" rx=\"11\" ry=\"9\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3\"/>\n  <rect x=\"86\" y=\"61\" width=\"6.5\" height=\"20\" rx=\"3.2\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3\"/>\n  <line x1=\"84\" y1=\"82\" x2=\"84\" y2=\"87\" stroke=\"#2A211F\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"94\" y1=\"82\" x2=\"94\" y2=\"87\" stroke=\"#2A211F\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n\n  <!-- Chapéu Fedora Abaixado -->\n  <ellipse cx=\"90\" cy=\"40\" rx=\"44\" ry=\"10.5\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3.5\"/>\n  <path d=\"M63 39 L69 15 Q90 9 111 15 L117 39 Z\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n  <path d=\"M64 33 L116 33\" stroke=\"#2A211F\" stroke-width=\"5.5\"/>\n  <path d=\"M77 15 Q90 20 103 15\" stroke=\"#2A211F\" stroke-width=\"2.5\" fill=\"none\"/>\n</svg>"
+    id: "espiao",
+    name: "O ESPIÃO",
+    roleTag: "IMPOSTOR",
+    desc: "Mestre do disfarce e do blefe",
+    svg: `
+      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="O Espião, personagem misterioso de sobretudo e chapéu fazendo silêncio">
+        <ellipse cx="120" cy="222" rx="91" ry="9" fill="#2A211F"/>
+
+        <!-- pernas escuras saindo do sobretudo -->
+        <path d="M98 177 C89 193 77 204 65 212" fill="none" stroke="#EFE3D3" stroke-width="25" stroke-linecap="round"/>
+        <path d="M98 177 C89 193 77 204 65 212" fill="none" stroke="#2A211F" stroke-width="15" stroke-linecap="round"/>
+        <path d="M143 177 C151 193 163 203 177 211" fill="none" stroke="#EFE3D3" stroke-width="25" stroke-linecap="round"/>
+        <path d="M143 177 C151 193 163 203 177 211" fill="none" stroke="#2A211F" stroke-width="15" stroke-linecap="round"/>
+        <path d="M65 204 C50 198 32 202 25 216 C20 227 31 232 49 232 L88 229 C90 219 82 209 65 204Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M26 223 Q52 229 85 222" fill="none" stroke="#C9B299" stroke-width="4" stroke-linecap="round"/>
+        <path d="M176 204 C192 198 210 202 217 216 C222 227 211 232 193 232 L154 229 C152 219 160 209 176 204Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M155 222 Q190 229 216 223" fill="none" stroke="#C9B299" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- sobretudo, silhueta com contorno externo de adesivo -->
+        <path d="M78 91 L50 112 L66 145 L73 190 Q120 211 168 190 L176 145 L190 112 L161 91Z" fill="#EFE3D3" stroke="#EFE3D3" stroke-width="17" stroke-linejoin="round"/>
+        <path d="M78 91 L50 112 L66 145 L73 190 Q120 211 168 190 L176 145 L190 112 L161 91Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="6" stroke-linejoin="round"/>
+
+        <!-- gola levantada -->
+        <path d="M83 86 L50 107 L75 132 L105 106Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M157 86 L190 107 L165 132 L135 106Z" fill="#DFCCB5" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M82 93 L100 108 M158 93 L140 108" fill="none" stroke="#C9B299" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- lapelas cruzadas -->
+        <path d="M88 105 L120 132 L105 160 L77 126Z" fill="#F8EFE3" stroke="#2A211F" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M152 105 L120 132 L135 160 L163 126Z" fill="#DFCCB5" stroke="#2A211F" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M119 132 L118 188" stroke="#2A211F" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="130" cy="157" r="5" fill="#C9B299" stroke="#2A211F" stroke-width="3"/>
+        <circle cx="130" cy="177" r="5" fill="#C9B299" stroke="#2A211F" stroke-width="3"/>
+        <path d="M77 153 Q91 161 105 154 M163 153 Q149 161 135 154" fill="none" stroke="#C9B299" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- braço direito escondido no bolso -->
+        <path d="M164 119 Q188 136 174 158 L155 170" fill="none" stroke="#2A211F" stroke-width="17" stroke-linecap="round"/>
+        <path d="M164 119 Q188 136 174 158 L155 170" fill="none" stroke="#EFE3D3" stroke-width="10" stroke-linecap="round"/>
+        <path d="M151 164 Q162 157 171 167 Q174 176 161 180 L145 175Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="4" stroke-linejoin="round"/>
+
+        <!-- rosto na sombra -->
+        <path d="M83 48 Q120 27 157 48 L151 91 Q142 115 120 119 Q98 115 89 91Z" fill="#2A211F" stroke="#EFE3D3" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M91 75 Q104 83 114 75 Q104 68 91 75Z" fill="#EFE3D3"/>
+        <path d="M127 75 Q139 83 150 75 Q139 68 127 75Z" fill="#EFE3D3"/>
+        <ellipse cx="106" cy="76" rx="3.5" ry="5" fill="#2A211F"/>
+        <ellipse cx="138" cy="76" rx="3.5" ry="5" fill="#2A211F"/>
+
+        <!-- braço esquerdo dobrado e mão shhh -->
+        <path d="M79 117 Q65 132 83 148 L108 130" fill="none" stroke="#EFE3D3" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M79 117 Q65 132 83 148 L108 130" fill="none" stroke="#2A211F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M105 132 C96 125 98 114 108 110 C116 108 124 114 126 122 C133 117 142 121 140 130 C138 138 126 145 116 143Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M115 123 L118 81 Q119 70 127 69 Q136 70 134 83 L130 126" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M111 133 Q116 137 121 133 M128 134 Q133 138 137 133" fill="none" stroke="#C9B299" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- chapéu fedora baixo, sombra sobre os olhos -->
+        <path d="M53 61 Q83 49 120 50 Q158 49 187 62 Q192 70 180 75 Q120 86 60 75 Q46 70 53 61Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M79 58 L86 22 Q120 4 153 22 L162 58Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M82 48 Q120 39 159 48" fill="none" stroke="#2A211F" stroke-width="9"/>
+        <path d="M101 20 Q120 30 139 20" fill="none" stroke="#C9B299" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    `
   },
   {
-    "id": "caneca",
-    "name": "CANECA CAFÉ",
-    "roleTag": "ANFITRIÃO",
-    "desc": "Alma da festa e bom de papo",
-    "svg": "<svg viewBox=\"0 0 180 180\" class=\"w-full h-full overflow-visible\">\n  <!-- Contorno externo estilo adesivo recortado -->\n  <g stroke=\"#EFE3D3\" stroke-width=\"11\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n    <ellipse cx=\"90\" cy=\"164\" rx=\"52\" ry=\"9\" fill=\"#2A211F\"/>\n    <path d=\"M74 122 Q64 140 58 154 L38 154 Q30 154 30 162 L66 162 L80 122 Z\"/>\n    <path d=\"M104 122 Q114 140 120 154 L140 154 Q148 154 148 162 L112 162 L98 122 Z\"/>\n    <path d=\"M54 54 L126 54 L118 116 Q90 126 62 116 Z\"/>\n    <ellipse cx=\"90\" cy=\"54\" rx=\"36\" ry=\"12\"/>\n    <path d=\"M124 66 C148 64, 150 104, 120 104\" fill=\"none\"/>\n    <path d=\"M56 80 Q32 76 26 54 L16 50 L24 40 L34 46 L42 64 Z\"/>\n    <path d=\"M122 86 Q144 92 140 112 L128 114 Z\"/>\n  </g>\n\n  <!-- Sombra do chão -->\n  <ellipse cx=\"90\" cy=\"164\" rx=\"52\" ry=\"8\" fill=\"#2A211F\"/>\n\n  <!-- Pernas de borracha caminhando e sapatos -->\n  <path d=\"M75 120 Q65 138 59 154\" stroke=\"#2A211F\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M103 120 Q113 138 119 154\" stroke=\"#2A211F\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M64 152 C64 146, 52 146, 46 150 C36 152, 32 157, 34 162 L66 162 C68 158, 67 154, 64 152 Z\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n  <path d=\"M35 159 L65 159\" stroke=\"#C9B299\" stroke-width=\"3\"/>\n  <path d=\"M114 152 C114 146, 126 146, 132 150 C142 152, 146 157, 144 162 L112 162 C110 158, 111 154, 114 152 Z\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n  <path d=\"M113 159 L143 159\" stroke=\"#C9B299\" stroke-width=\"3\"/>\n\n  <!-- Alça da Caneca -->\n  <path d=\"M123 66 C148 64, 149 104, 119 104\" fill=\"none\" stroke=\"#2A211F\" stroke-width=\"11\" stroke-linecap=\"round\"/>\n  <path d=\"M123 66 C148 64, 149 104, 119 104\" fill=\"none\" stroke=\"#EFE3D3\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n\n  <!-- Corpo da Caneca -->\n  <path d=\"M54 54 L126 54 L118 116 Q90 126 62 116 Z\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n  <!-- Sombra lateral sépia na caneca -->\n  <path d=\"M106 58 L124 58 L116 115 Q107 119 98 120 Z\" fill=\"#C9B299\" opacity=\"0.65\"/>\n\n  <!-- Borda Superior e Café Escuro -->\n  <ellipse cx=\"90\" cy=\"54\" rx=\"36\" ry=\"12\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"4\"/>\n  <ellipse cx=\"90\" cy=\"55\" rx=\"29\" ry=\"8\" fill=\"#2A211F\"/>\n  <path d=\"M72 54 Q90 50 108 54\" stroke=\"#EFE3D3\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n\n  <!-- Rosto Alegre Pie-Cut -->\n  <ellipse cx=\"78\" cy=\"80\" rx=\"7.5\" ry=\"9.5\" fill=\"#FFFFFF\" stroke=\"#2A211F\" stroke-width=\"2.8\"/>\n  <ellipse cx=\"99\" cy=\"80\" rx=\"7.5\" ry=\"9.5\" fill=\"#FFFFFF\" stroke=\"#2A211F\" stroke-width=\"2.8\"/>\n  <!-- Pupilas Pie-Cut -->\n  <path d=\"M80 80 L84 77 A4.5 4.5 0 1 0 84 83 Z\" fill=\"#2A211F\"/>\n  <path d=\"M101 80 L105 77 A4.5 4.5 0 1 0 105 83 Z\" fill=\"#2A211F\"/>\n  <!-- Narizinho retrô -->\n  <path d=\"M85 90 Q88 94 92 90\" stroke=\"#2A211F\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n  <!-- Sorriso aberto -->\n  <path d=\"M76 96 Q89 112 102 96 Z\" fill=\"#2A211F\" stroke=\"#2A211F\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n  <path d=\"M82 103 Q89 100 96 103 Q89 108 82 103 Z\" fill=\"#C9B299\"/>\n\n  <!-- Braço Esquerdo acenando -->\n  <path d=\"M55 80 Q32 76 26 53\" stroke=\"#2A211F\" stroke-width=\"7.5\" fill=\"none\" stroke-linecap=\"round\"/>\n  <!-- Luva acenando -->\n  <g transform=\"translate(24, 48) rotate(-25)\">\n    <ellipse cx=\"0\" cy=\"3\" rx=\"10\" ry=\"8\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3\"/>\n    <path d=\"M-8 0 L-12 -8 M-3 -2 L-4 -11 M3 -2 L4 -11 M8 0 L12 -7\" stroke=\"#2A211F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"-3\" y1=\"1\" x2=\"-3\" y2=\"6\" stroke=\"#2A211F\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n    <line x1=\"2\" y1=\"1\" x2=\"2\" y2=\"6\" stroke=\"#2A211F\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- Braço Direito na cintura -->\n  <path d=\"M122 86 Q144 92 138 110\" stroke=\"#2A211F\" stroke-width=\"7.5\" fill=\"none\" stroke-linecap=\"round\"/>\n  <ellipse cx=\"135\" cy=\"112\" rx=\"9\" ry=\"7.5\" fill=\"#EFE3D3\" stroke=\"#2A211F\" stroke-width=\"3\"/>\n  <line x1=\"132\" y1=\"109\" x2=\"132\" y2=\"114\" stroke=\"#2A211F\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"137\" y1=\"109\" x2=\"137\" y2=\"114\" stroke=\"#2A211F\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n</svg>"
+    id: "caneca",
+    name: "CANECA CAFÉ",
+    roleTag: "ANFITRIÃO",
+    desc: "Alma da festa e bom de papo",
+    svg: `
+      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Caneca Café, personagem alegre com café, alça e luva acenando">
+        <ellipse cx="120" cy="222" rx="88" ry="9" fill="#2A211F"/>
+
+        <!-- pernas flexíveis -->
+        <path d="M99 171 C87 188 75 201 61 211" fill="none" stroke="#EFE3D3" stroke-width="24" stroke-linecap="round"/>
+        <path d="M99 171 C87 188 75 201 61 211" fill="none" stroke="#2A211F" stroke-width="14" stroke-linecap="round"/>
+        <path d="M145 171 C153 188 165 200 180 210" fill="none" stroke="#EFE3D3" stroke-width="24" stroke-linecap="round"/>
+        <path d="M145 171 C153 188 165 200 180 210" fill="none" stroke="#2A211F" stroke-width="14" stroke-linecap="round"/>
+
+        <!-- sapatos -->
+        <path d="M61 204 C45 197 28 202 20 215 C15 226 27 232 46 232 L86 229 C89 219 79 209 61 204Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M22 223 Q50 230 83 223" fill="none" stroke="#C9B299" stroke-width="4" stroke-linecap="round"/>
+        <path d="M180 203 C195 197 213 202 220 215 C225 226 213 232 194 232 L155 229 C152 219 162 209 180 203Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M157 223 Q191 229 218 223" fill="none" stroke="#C9B299" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- alça da caneca atrás do corpo -->
+        <path d="M169 83 C216 74 224 111 211 139 C203 156 184 158 165 146" fill="none" stroke="#EFE3D3" stroke-width="25" stroke-linecap="round"/>
+        <path d="M169 83 C216 74 224 111 211 139 C203 156 184 158 165 146" fill="none" stroke="#2A211F" stroke-width="6" stroke-linecap="round"/>
+        <path d="M177 98 C198 93 204 112 198 128 C194 138 184 139 172 132" fill="none" stroke="#C9B299" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- braço esquerdo levantado -->
+        <path d="M65 109 C48 101 39 85 31 67" fill="none" stroke="#EFE3D3" stroke-width="24" stroke-linecap="round"/>
+        <path d="M65 109 C48 101 39 85 31 67" fill="none" stroke="#2A211F" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- corpo da caneca -->
+        <path d="M64 68 Q65 59 77 59 L163 59 Q176 59 176 72 L167 167 Q120 188 73 167Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M143 66 L169 66 L162 165 Q149 171 135 174Z" fill="#C9B299" opacity=".65"/>
+        <path d="M76 71 L78 83" fill="none" stroke="#FFF9F0" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- café visto por cima -->
+        <ellipse cx="120" cy="64" rx="54" ry="17" fill="#EFE3D3" stroke="#2A211F" stroke-width="6"/>
+        <ellipse cx="120" cy="64" rx="43" ry="10" fill="#2A211F"/>
+        <path d="M95 63 Q120 55 145 64" fill="none" stroke="#C9B299" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- olhos grandes e alegres -->
+        <ellipse cx="101" cy="111" rx="12" ry="16" fill="#FFFDF8" stroke="#2A211F" stroke-width="3.5"/>
+        <ellipse cx="140" cy="111" rx="12" ry="16" fill="#FFFDF8" stroke="#2A211F" stroke-width="3.5"/>
+        <ellipse cx="105" cy="114" rx="4.5" ry="7" fill="#2A211F"/>
+        <ellipse cx="136" cy="114" rx="4.5" ry="7" fill="#2A211F"/>
+        <path d="M88 96 Q98 89 108 95 M132 95 Q143 88 153 96" fill="none" stroke="#2A211F" stroke-width="3.5" stroke-linecap="round"/>
+
+        <!-- sorriso aberto -->
+        <path d="M94 133 Q120 163 148 132 Q144 157 120 160 Q99 158 94 133Z" fill="#2A211F" stroke="#2A211F" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M105 144 Q120 139 137 145 Q122 155 105 144Z" fill="#C9B299"/>
+        <path d="M83 121 Q77 126 83 133 M157 121 Q164 126 158 133" fill="none" stroke="#C9B299" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- mão de luva acenando -->
+        <path d="M29 67 C18 62 10 49 8 37" fill="none" stroke="#EFE3D3" stroke-width="8" stroke-linecap="round"/>
+        <path d="M29 67 C18 62 10 49 8 37" fill="none" stroke="#2A211F" stroke-width="3" stroke-linecap="round"/>
+        <path d="M13 47 C4 43 2 30 9 24 C14 19 20 23 22 31 C24 18 35 17 39 25 C42 33 34 41 30 46 C40 39 49 45 47 54 C45 63 31 66 22 61 C17 59 14 54 13 47Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M11 34 Q16 40 22 39 M24 29 Q30 36 35 35 M25 47 Q32 53 39 48" fill="none" stroke="#C9B299" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- braço direito apoiado na cintura -->
+        <path d="M169 124 Q191 130 189 151" fill="none" stroke="#EFE3D3" stroke-width="22" stroke-linecap="round"/>
+        <path d="M169 124 Q191 130 189 151" fill="none" stroke="#2A211F" stroke-width="5" stroke-linecap="round"/>
+        <path d="M177 149 Q182 139 195 143 Q205 148 198 160 Q192 169 180 162Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M183 150 Q188 155 193 151 M183 157 Q189 162 195 157" fill="none" stroke="#C9B299" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    `
   }
 ];
 
