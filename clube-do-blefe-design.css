@@ -1,0 +1,370 @@
+/*
+ * CLUBE DO BLEFE — camada visual
+ * Adicione este arquivo depois do <style> existente no index.html.
+ * Não altera JavaScript, regras, perguntas, pontuação nem os SVGs dos mascotes.
+ */
+
+:root {
+  --bg-espresso: #453630;
+  --cream-main: #f1e6d7;
+  --cream-dark: #dfcbb3;
+  --sepia-shadow: #c4a989;
+  --ink-dark: #2a211d;
+  --club-gold: #b28a5c;
+  --club-paper: #f8f0e5;
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg-espresso);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: max(14px, env(safe-area-inset-top)) !important;
+  padding-right: max(14px, env(safe-area-inset-right)) !important;
+  padding-bottom: max(14px, env(safe-area-inset-bottom)) !important;
+  padding-left: max(14px, env(safe-area-inset-left)) !important;
+  background-color: var(--bg-espresso) !important;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(221, 191, 157, .13), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgba(18, 12, 10, .24), transparent 55%),
+    linear-gradient(135deg, rgba(255,255,255,.018) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.018) 50%, rgba(255,255,255,.018) 75%, transparent 75%);
+  background-size: auto, auto, 7px 7px;
+  color: var(--ink-dark);
+  line-height: 1.45;
+}
+
+/* Mantém o clima de filme antigo, mas com menos ruído visual. */
+body::before {
+  opacity: .035 !important;
+  mix-blend-mode: screen;
+}
+
+body::after {
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(20, 13, 11, .42) 100%) !important;
+}
+
+header,
+#app-container,
+footer {
+  width: 100%;
+  max-width: 46rem !important;
+}
+
+header {
+  margin-bottom: clamp(14px, 2.5vw, 24px) !important;
+}
+
+header > button:first-child {
+  min-width: 0;
+  border-radius: 12px;
+}
+
+header h1 {
+  letter-spacing: .055em !important;
+  text-shadow: 2px 3px 0 #211815, 0 0 18px rgba(239, 227, 211, .08) !important;
+}
+
+#header-logo-mascot {
+  width: 3.35rem !important;
+  height: 3.35rem !important;
+  filter: drop-shadow(3px 4px 0 rgba(24, 17, 14, .35));
+}
+
+#header-logo-mascot svg,
+#app-container svg {
+  overflow: visible;
+}
+
+#header-round-badge {
+  letter-spacing: .09em;
+  border-radius: 4px !important;
+  box-shadow: 2px 2px 0 rgba(20, 14, 12, .65);
+}
+
+#app-container {
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+  padding: 2px 2px 5px;
+}
+
+/* Cartões principais: papel envelhecido, moldura dupla e sombra de cartaz. */
+.vintage-card,
+.vintage-card-double {
+  color: var(--ink-dark) !important;
+  background-color: var(--cream-main) !important;
+  background-image:
+    linear-gradient(rgba(255,255,255,.19), rgba(255,255,255,0)),
+    repeating-linear-gradient(0deg, rgba(91,65,43,.018) 0, rgba(91,65,43,.018) 1px, transparent 1px, transparent 5px) !important;
+  border: 3px solid var(--ink-dark) !important;
+  border-radius: 13px !important;
+  box-shadow: 7px 7px 0 rgba(24, 17, 14, .92), 10px 10px 0 rgba(196, 169, 137, .22) !important;
+}
+
+.vintage-card-double {
+  box-shadow:
+    7px 7px 0 rgba(24, 17, 14, .92),
+    10px 10px 0 rgba(196, 169, 137, .22),
+    inset 0 0 0 2px var(--cream-main),
+    inset 0 0 0 4px rgba(42, 33, 29, .9) !important;
+}
+
+.vintage-subcard {
+  background: linear-gradient(145deg, #e5d2bb, #d8c1a4) !important;
+  border: 2px solid var(--ink-dark) !important;
+  border-radius: 9px !important;
+  box-shadow: 4px 4px 0 var(--ink-dark) !important;
+}
+
+/* Hierarquia dos títulos e textos. */
+.font-poster {
+  letter-spacing: .035em !important;
+  text-wrap: pretty;
+}
+
+.font-condensed {
+  letter-spacing: .075em !important;
+}
+
+.font-dossier {
+  letter-spacing: -.015em;
+}
+
+#app-container h2,
+#app-container h3 {
+  text-wrap: balance;
+}
+
+/* Botões com sensação tátil, sem exagerar no relevo. */
+.btn-vintage,
+.btn-vintage-ink {
+  min-height: 44px;
+  border-width: 2.5px !important;
+  border-radius: 9px !important;
+  letter-spacing: .065em !important;
+  line-height: 1.15;
+  transition:
+    transform .13s ease,
+    box-shadow .13s ease,
+    background-color .13s ease,
+    color .13s ease,
+    filter .13s ease !important;
+}
+
+.btn-vintage {
+  background: linear-gradient(180deg, #f7eee2 0%, #e9dac7 100%) !important;
+  box-shadow: 3px 4px 0 var(--ink-dark) !important;
+}
+
+.btn-vintage:hover:not(:disabled) {
+  background: #fff8ef !important;
+  transform: translateY(-1px);
+  box-shadow: 4px 5px 0 var(--ink-dark) !important;
+}
+
+.btn-vintage-ink {
+  background: linear-gradient(180deg, #382a25 0%, #241b18 100%) !important;
+  color: var(--cream-main) !important;
+  box-shadow: 4px 5px 0 #b99b7b !important;
+}
+
+.btn-vintage-ink:hover:not(:disabled) {
+  background: linear-gradient(180deg, #49362e 0%, #2c201c 100%) !important;
+  transform: translateY(-1px);
+  box-shadow: 5px 6px 0 #b99b7b !important;
+}
+
+.btn-vintage:active:not(:disabled),
+.btn-vintage-ink:active:not(:disabled) {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 2px 0 var(--ink-dark) !important;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #b88d5d !important;
+  outline-offset: 3px;
+}
+
+/* Campos de texto com aparência de ficha de arquivo. */
+.input-vintage {
+  min-height: 48px;
+  background: #fbf5ec !important;
+  border: 2.5px solid var(--ink-dark) !important;
+  border-radius: 8px !important;
+  box-shadow: inset 2px 2px 0 rgba(42, 33, 29, .1) !important;
+  font-size: 16px !important;
+  transition: background-color .15s ease, box-shadow .15s ease;
+}
+
+.input-vintage:focus {
+  background: #fffdf9 !important;
+  box-shadow: 3px 3px 0 var(--ink-dark) !important;
+}
+
+.input-vintage::placeholder {
+  color: rgba(42, 33, 29, .48) !important;
+}
+
+/* Seleção dos personagens no cadastro. */
+#app-container .grid.grid-cols-3 > button {
+  min-height: 132px;
+  border-width: 2.5px !important;
+  border-radius: 10px !important;
+  transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease !important;
+}
+
+#app-container .grid.grid-cols-3 > button:hover {
+  transform: translateY(-3px);
+}
+
+#app-container .grid.grid-cols-3 > button > div {
+  filter: drop-shadow(2px 3px 0 rgba(42, 33, 29, .18));
+}
+
+/* Mascotes preservados: apenas acabamento de adesivo e sombra suave. */
+#app-container .animate-rubber svg,
+#app-container .w-16.h-16 svg,
+#app-container .w-20.h-20 svg,
+#app-container .w-12.h-12 svg,
+#app-container .w-14.h-14 svg,
+#header-logo-mascot svg {
+  filter: drop-shadow(2px 3px 0 rgba(42, 33, 29, .16));
+}
+
+/* Faixas, etiquetas e áreas de informação. */
+.ribbon-banner {
+  border: 2px solid var(--cream-main) !important;
+  box-shadow: 0 3px 0 var(--ink-dark) !important;
+  letter-spacing: .1em;
+  padding: 5px 17px !important;
+}
+
+#app-container .bg-\[\#DFCBB2\] {
+  border-color: rgba(42, 33, 29, .88);
+}
+
+#app-container .rounded-xl,
+#app-container .rounded-2xl {
+  scroll-margin-block: 12px;
+}
+
+/* Área dramática da revelação. */
+#app-container .action-sunburst {
+  opacity: .78;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(239, 227, 211, .13) 0deg 7deg,
+    transparent 7deg 14deg
+  ) !important;
+}
+
+/* Modais com fundo desfocado e cartão destacado. */
+#modal-rules,
+#modal-custom-q,
+#modal-dialog {
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)) !important;
+  background: rgba(20, 14, 12, .82) !important;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+#modal-rules > div,
+#modal-custom-q > div,
+#modal-dialog > div {
+  max-height: min(88svh, 760px);
+  overflow-y: auto;
+  border-radius: 12px !important;
+  box-shadow: 9px 10px 0 rgba(0, 0, 0, .58) !important;
+}
+
+/* Rodapé discreto, como um carimbo de arquivo. */
+footer {
+  margin-top: 22px !important;
+}
+
+footer span {
+  border-radius: 4px !important;
+  letter-spacing: .045em;
+  line-height: 1.6;
+  box-shadow: 2px 2px 0 rgba(17, 12, 10, .35);
+}
+
+/* Rolagem e movimento mais suaves em telas pequenas. */
+#app-container .overflow-y-auto {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-dark) var(--cream-dark);
+  overscroll-behavior: contain;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(223, 203, 179, .75) !important;
+  border: 1px solid var(--ink-dark) !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink-dark) !important;
+  border: 1px solid var(--cream-dark);
+}
+
+@media (min-width: 700px) {
+  body {
+    padding-top: 26px !important;
+    padding-bottom: 24px !important;
+  }
+
+  #app-container {
+    max-width: 44rem !important;
+  }
+
+  .vintage-card-double {
+    padding: clamp(24px, 3vw, 34px) !important;
+  }
+}
+
+@media (max-width: 420px) {
+  header h1 {
+    font-size: 1.35rem !important;
+  }
+
+  #header-logo-mascot {
+    width: 2.8rem !important;
+    height: 2.8rem !important;
+  }
+
+  .vintage-card,
+  .vintage-card-double {
+    border-radius: 10px !important;
+    box-shadow: 5px 5px 0 rgba(24, 17, 14, .92) !important;
+  }
+
+  #app-container .grid.grid-cols-3 > button {
+    min-height: 112px;
+    padding: 7px !important;
+  }
+
+  #app-container .grid.grid-cols-3 > button .w-16,
+  #app-container .grid.grid-cols-3 > button .sm\:w-20 {
+    width: 3.8rem !important;
+    height: 3.8rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
