@@ -5,12 +5,19 @@ Jogo presencial para 3 a 10 pessoas, usando um único aparelho que passa de mão
 ## Arquivos do projeto
 
 - `index.html`: jogo completo, com cadastro, perguntas secretas, respostas, debate, votação, revelação e placar.
-- `clube-do-blefe-design.css`: camada adicional de acabamento visual vintage, carregada pelo próprio `index.html`.
-- `clube-do-blefe-design.zip`: pacote compactado com os arquivos de design.
-- `INTEGRAR-DESIGN-CLUBE-DO-BLEFE.txt`: informação sobre a integração.
+- `clube-do-blefe-design.css`: acabamento visual vintage carregado automaticamente pelo HTML.
+- `.github/workflows/pages.yml`: publicação automática no GitHub Pages a cada atualização da branch `main`.
+- `clube-do-blefe-design.zip`: pacote de arquivos de design.
 
-## Como executar
+## Ativar a publicação
 
-Abra `index.html` no navegador ou publique o repositório com GitHub Pages. O HTML já carrega `clube-do-blefe-design.css`; mantenha os dois arquivos na mesma pasta.
+1. Abra **Settings** deste repositório.
+2. Entre em **Pages**.
+3. Em **Build and deployment → Source**, selecione **GitHub Actions**.
+4. Volte à aba **Actions** e acompanhe o fluxo **Publish Clube do Blefe**. A URL publicada será `https://nickebel.github.io/clube/`.
 
-O jogo mantém os mascotes em SVG, banco de perguntas, perguntas personalizadas, distribuição de papel, coleta de respostas, votação secreta, cálculo de pontos, efeitos sonoros e confetes. O estado da partida fica na memória da página e é reiniciado ao recarregar o navegador.
+O HTML já carrega `clube-do-blefe-design.css`; mantenha os dois arquivos na raiz.
+
+## O jogo
+
+O jogo mantém os três mascotes em SVG, banco de perguntas, perguntas personalizadas, distribuição de papéis, coleta de respostas, votação secreta, cálculo de pontos, efeitos sonoros e confetes. A partida fica na memória da página e é reiniciada ao recarregar o navegador.
