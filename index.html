@@ -8,106 +8,41 @@
   <title>Clube do Blefe — Jogo da Família</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
-      --bg-espresso: #453630;
-      --cream-main: #f1e6d7;
-      --cream-dark: #dfcbb3;
-      --sepia-shadow: #c4a989;
-      --ink-dark: #2a211d;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0; min-height: 100vh; min-height: 100svh; overflow-x: hidden;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      padding: 16px; background: var(--bg-espresso); color: var(--ink-dark);
-      font-family: 'Courier Prime', monospace; position: relative;
-    }
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 40; opacity: .045;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-    body::after {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 39;
-      background: radial-gradient(ellipse at center, transparent 56%, rgba(18,12,10,.42) 100%);
-    }
-    .font-poster { font-family: 'Anton','Oswald',sans-serif; text-transform: uppercase; letter-spacing: .04em; }
-    .font-condensed { font-family: 'Oswald',sans-serif; text-transform: uppercase; letter-spacing: .045em; }
-    .font-dossier { font-family: 'Courier Prime',monospace; }
-    .vintage-card,.vintage-card-double {
-      background: var(--cream-main); color: var(--ink-dark); border: 3px solid var(--ink-dark);
-      border-radius: 14px; position: relative; box-shadow: 6px 6px 0 var(--ink-dark);
-    }
-    .vintage-card-double {
-      box-shadow: 6px 6px 0 var(--ink-dark), inset 0 0 0 2px var(--cream-main), inset 0 0 0 4px var(--ink-dark);
-    }
-    .vintage-subcard { background: var(--cream-dark); border: 2px solid var(--ink-dark); border-radius: 11px; box-shadow: 3px 3px 0 var(--ink-dark); }
-    .btn-vintage,.btn-vintage-ink {
-      display: inline-flex; align-items: center; justify-content: center; gap: .4rem; cursor: pointer; user-select: none;
-      min-height: 44px; border: 2.5px solid var(--ink-dark); border-radius: 10px; padding: .7rem 1rem;
-      font-family: 'Anton','Oswald',sans-serif; text-transform: uppercase; letter-spacing: .055em;
-      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
-    }
-    .btn-vintage { background: var(--cream-main); color: var(--ink-dark); box-shadow: 3px 4px 0 var(--ink-dark); }
-    .btn-vintage-ink { background: var(--ink-dark); color: var(--cream-main); box-shadow: 4px 4px 0 var(--sepia-shadow); }
-    .btn-vintage:hover:not(:disabled),.btn-vintage-ink:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.04); }
-    .btn-vintage:active:not(:disabled),.btn-vintage-ink:active:not(:disabled) { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink-dark); }
-    button:disabled { opacity: .42; cursor: not-allowed; }
-    .input-vintage {
-      width: 100%; min-height: 46px; background: #fbf5ec; color: var(--ink-dark);
-      border: 2.5px solid var(--ink-dark); border-radius: 9px; padding: .75rem .9rem;
-      font-family: 'Courier Prime',monospace; font-weight: 700; font-size: 16px;
-      box-shadow: inset 2px 2px 0 rgba(42,33,29,.12);
-    }
-    .input-vintage:focus { outline: 3px solid var(--sepia-shadow); outline-offset: 2px; background: white; }
-    .animate-rubber { animation: rubberBounce 2.2s ease-in-out infinite; transform-origin: bottom center; }
-    @keyframes rubberBounce { 0%,100%{transform:translateY(0) scale(1)} 40%{transform:translateY(-5px) scaleY(1.035) scaleX(.98)} 75%{transform:translateY(1px) scaleY(.98) scaleX(1.02)} }
-    .animate-card { animation: cardEntrance .25s cubic-bezier(.22,1,.36,1) both; }
-    @keyframes cardEntrance { from{opacity:0;transform:translateY(8px) scale(.98)} to{opacity:1;transform:translateY(0) scale(1)} }
-    .sticker-mascot { filter: drop-shadow(2px 3px 0 rgba(42,33,29,.2)); }
-    .ribbon-banner { display:inline-block; padding:5px 16px; transform:rotate(-1.5deg); background:var(--ink-dark); color:var(--cream-main); border:2px solid var(--cream-main); box-shadow:0 3px 0 var(--ink-dark); }
-    .action-sunburst { background:repeating-conic-gradient(rgba(239,227,211,.14) 0deg 7deg, transparent 7deg 14deg); }
-    #confetti-canvas { pointer-events:none; }
-    ::-webkit-scrollbar { width:7px; }
-    ::-webkit-scrollbar-track { background:var(--cream-dark); border:1px solid var(--ink-dark); border-radius:8px; }
-    ::-webkit-scrollbar-thumb { background:var(--ink-dark); border-radius:8px; }
-    @media (max-width: 420px) {
-      body { padding: 12px; }
-      header h1 { font-size: 1.4rem; }
-      .vintage-card-double { border-radius: 11px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
-    }
+    :root { color-scheme: light; }
+    html, body { min-width: 320px; min-height: 100%; margin: 0; }
+    button, input { font: inherit; }
   </style>
   <link rel="stylesheet" href="clube-do-blefe-design.css">
 </head>
-<body>
+<body class="club-body">
   <canvas id="confetti-canvas" class="fixed inset-0 z-50 pointer-events-none"></canvas>
 
-  <header class="w-full max-w-2xl flex items-center justify-between gap-3 mb-4 z-10">
-    <button onclick="confirmReturnHome()" class="flex items-center gap-2.5 text-left group min-w-0" title="Voltar ao lobby">
-      <div id="header-logo-mascot" class="w-14 h-14 shrink-0 transition-transform group-hover:scale-105"></div>
-      <div class="min-w-0">
-        <h1 class="font-poster text-2xl sm:text-3xl text-[#EFE3D3] leading-none" style="text-shadow:3px 3px 0 #2A211F">CLUBE DO BLEFE</h1>
-        <span id="header-round-badge" class="inline-block mt-1 px-2 py-0.5 bg-[#EFE3D3] text-[#2A211F] border-2 border-[#2A211F] rounded text-[10px] font-condensed font-bold tracking-wider">JOGO DA FAMÍLIA</span>
-      </div>
+  <header class="topbar">
+    <button onclick="confirmReturnHome()" class="brand-lockup" title="Voltar ao lobby" aria-label="Clube do Blefe — voltar ao lobby">
+      <span id="header-logo-mascot" class="brand-mascot"></span>
+      <span class="brand-copy">
+        <span class="brand-wordmark">CLUBE <b>DO BLEFE</b><i>!</i></span>
+        <span class="brand-subtitle">DESENHA. CHUTA. ACERTA.</span>
+      </span>
     </button>
-    <div class="flex items-center gap-2 shrink-0">
-      <button id="btn-sound" onclick="toggleSound()" class="btn-vintage w-11 h-11 p-0 text-lg" aria-label="Alternar som" title="Som"><span id="sound-icon">🔊</span></button>
-      <button onclick="openModal('modal-rules')" class="btn-vintage text-xs sm:text-sm px-3">REGRAS</button>
+
+    <div class="topbar-right">
+      <span id="header-round-badge" class="topbar-round">JOGO DA FAMÍLIA</span>
+      <div class="topbar-actions">
+        <button id="btn-sound" onclick="toggleSound()" class="topbar-icon" aria-label="Alternar som" title="Som">
+          <span id="sound-icon">🔊</span>
+        </button>
+        <button onclick="openModal('modal-rules')" class="topbar-rules">REGRAS <span aria-hidden="true">↗</span></button>
+      </div>
     </div>
   </header>
 
-  <main id="app-container" class="w-full max-w-2xl flex-1 flex flex-col justify-center my-auto z-10"></main>
+  <main id="app-container" class="main-content"></main>
 
-  <footer class="w-full max-w-2xl text-center mt-5 z-10">
-    <span class="inline-block px-3 py-1 rounded bg-[#2A211F]/75 text-[#EFE3D3]/90 text-[10px] sm:text-xs border border-[#EFE3D3]/20">
-      PASSE O APARELHO NA RODA • PROIBIDO ESPIAR O DOSSIÊ ALHEIO
-    </span>
-  </footer>
+  <footer class="club-footer"><span><b>CLUBE DO BLEFE!</b> · JOGO DA FAMÍLIA</span><span>PASSE O APARELHO NA RODA · PROIBIDO ESPIAR O DOSSIÊ ALHEIO <i>✳</i></span></footer>
 
   <div id="modal-rules" class="fixed inset-0 bg-[#1A1311]/85 z-50 hidden items-center justify-center p-4">
     <div class="vintage-card-double max-w-md w-full p-6 animate-card">
@@ -399,17 +334,19 @@ function mascotCard(m) {
     <button
       type="button"
       onclick="selectMascot('${m.id}')"
-      class="mascot-option ${selected ? 'is-selected' : ''}"
+      class="mascot-option mascot-${m.id} ${selected ? 'is-selected' : ''}"
       aria-pressed="${selected}"
       aria-label="Escolher ${m.name}"
     >
+      <span class="mascot-role">${m.roleTag}</span>
       <span class="mascot-figure">${m.svg}</span>
       <span class="mascot-option-name">${m.name}</span>
       <span class="mascot-option-desc">${m.desc}</span>
-      <span class="mascot-selected-mark" aria-hidden="true">${selected ? '✓ SELECIONADO' : 'ESCOLHER'}</span>
+      <span class="mascot-selected-mark">${selected ? '✓ ESCOLHIDO' : 'ESCOLHER'}</span>
     </button>
   `;
 }
+
 function renderSetupScreen() {
   const playersHTML = state.players.length
     ? `
@@ -423,13 +360,7 @@ function renderSetupScreen() {
                 <strong>${esc(p.name)}</strong>
                 <span>${mascot.name}${p.score ? ' · ' + p.score + ' PTS' : ''}</span>
               </div>
-              <button
-                onclick="removePlayer('${p.id}')"
-                class="player-remove"
-                type="button"
-                title="Remover jogador"
-                aria-label="Remover ${esc(p.name)}"
-              >×</button>
+              <button onclick="removePlayer('${p.id}')" class="player-remove" type="button" title="Remover jogador" aria-label="Remover ${esc(p.name)}">×</button>
             </div>
           `;
         }).join('')}
@@ -437,54 +368,48 @@ function renderSetupScreen() {
     `
     : `
       <div class="player-roster-empty">
-        <span class="empty-stamp">CLUBE VAZIO</span>
-        <p>Ninguém entrou para a roda ainda.</p>
-        <small>Escolha um mascote e cadastre o primeiro familiar.</small>
+        <span class="empty-stamp">AINDA EM BRANCO</span>
+        <p>A roda ainda está vazia.</p>
+        <small>Cadastre os familiares para montar a partida.</small>
       </div>
     `;
 
   return `
-    <section class="vintage-card-double setup-screen p-5 sm:p-7 animate-card">
-      <div class="setup-heading">
-        <div>
-          <span class="setup-eyebrow">ARQUIVO DE MEMBROS · FAMÍLIA</span>
-          <h2 class="font-poster setup-title">QUEM VAI JOGAR?</h2>
-          <p class="setup-tagline">Desenha. Chuta. Acerta.</p>
-        </div>
-        <button onclick="openModal('modal-custom-q')" class="btn-vintage custom-question-button" type="button">
-          <span aria-hidden="true">＋</span> NOVA PERGUNTA
-        </button>
-      </div>
-
-      <section class="mascot-picker-section" aria-labelledby="mascot-picker-title">
-        <div class="setup-section-heading">
-          <span class="setup-step">01</span>
-          <div>
-            <h3 id="mascot-picker-title">ESCOLHA SEU MASCOTE</h3>
-            <p>Três figuras. Um clube. Qual combina com você?</p>
+    <section class="setup-screen animate-card">
+      <section class="hero club-hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-spark">✳</span> UM JOGO DE PERGUNTAS, SEGREDOS E BLEFES</div>
+          <h2>Quem está<br><span class="marker-word">blefando?</span></h2>
+          <p>Quase todo mundo recebe a mesma pergunta. Uma pessoa recebe outra. Respondam, desconfiem e descubram quem está fingindo.</p>
+          <div class="hero-meta">
+            <span>3–10 JOGADORES</span>
+            <span>1 ESPIÃO</span>
+            <span>UM SÓ APARELHO</span>
           </div>
+          <div class="hero-footnote"><span class="hero-stamp">✦</span> A família inteira está sob suspeita.</div>
         </div>
-        <div class="mascot-picker">
-          ${MASCOTS.map(mascotCard).join('')}
+        <div class="hero-mascot-stage">
+          <div class="hero-cast-label">ESCOLHA SEU PERSONAGEM</div>
+          <div class="hero-mascot-grid">
+            ${MASCOTS.map(mascotCard).join('')}
+          </div>
+          <div class="mascot-caption"><span>✳</span> Cada jogador escolhe o seu.</div>
         </div>
       </section>
 
-      <div class="setup-lower-grid">
-        <section class="player-entry-panel" aria-labelledby="entry-title">
-          <div class="setup-section-heading">
-            <span class="setup-step">02</span>
-            <div>
-              <h3 id="entry-title">ENTRE PARA O CLUBE</h3>
-              <p>Escolha seu nome de jogador.</p>
-            </div>
+      <section class="setup-workbench">
+        <section class="work-card player-entry-panel">
+          <div class="work-card-heading">
+            <div class="step-icon">01</div>
+            <div><span class="section-kicker">PRIMEIRO, SUA IDENTIDADE</span><h3>Entre para o clube</h3></div>
           </div>
-          <label for="player-name-input" class="setup-field-label">NOME OU APELIDO</label>
+          <label for="player-name-input" class="setup-field-label">COMO VAMOS TE CHAMAR?</label>
           <div class="player-add-row">
             <input
               id="player-name-input"
               type="text"
               maxlength="18"
-              placeholder="Ex.: Vovô Zé, Tia Bia, Lucas..."
+              placeholder="Seu nome ou apelido..."
               class="input-vintage"
               autocomplete="off"
               onkeydown="if(event.key==='Enter')addPlayer()"
@@ -493,20 +418,15 @@ function renderSetupScreen() {
               ＋ ENTRAR
             </button>
           </div>
-          <div class="entry-note">
-            <span class="entry-note-star">✦</span>
-            <span>De 3 a 10 pessoas por partida. O aparelho passa de mão em mão.</span>
-          </div>
+          <div class="entry-note"><span>✦</span><span>Escolha um mascote acima antes de entrar. O próximo familiar pega o aparelho depois.</span></div>
+          <button onclick="openModal('modal-custom-q')" class="custom-question-link" type="button"><span>＋</span> Criar perguntas personalizadas</button>
         </section>
 
-        <section class="player-roster-panel" aria-labelledby="roster-title">
+        <section class="work-card player-roster-panel">
           <div class="roster-topline">
-            <div class="setup-section-heading roster-heading">
-              <span class="setup-step">03</span>
-              <div>
-                <h3 id="roster-title">MEMBROS NA RODA</h3>
-                <p>Familiares inscritos nesta partida.</p>
-              </div>
+            <div class="work-card-heading">
+              <div class="step-icon step-icon-sage">02</div>
+              <div><span class="section-kicker">A TURMA ESTÁ SE FORMando</span><h3>Quem está na roda?</h3></div>
             </div>
             <span class="roster-count">${state.players.length}<i>/10</i></span>
           </div>
@@ -520,50 +440,209 @@ function renderSetupScreen() {
             <span aria-hidden="true">↗</span>
           </button>
         </section>
+      </section>
+
+      <section class="how-section">
+        <div class="section-heading">
+          <div><span class="section-kicker">QUATRO PASSOS. UMA PESSOA MENTINDO.</span><h3>Como a rodada funciona?</h3></div>
+          <span class="heading-doodle">desconfie de todo mundo ✎</span>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card feature-cream"><span class="feature-number">01</span><div class="feature-icon">◉</div><h4>Veja sua pergunta</h4><p>O celular passa de mão em mão. Cada pessoa vê seu próprio segredo.</p></article>
+          <article class="feature-card feature-yellow"><span class="feature-number">02</span><div class="feature-icon">✎</div><h4>Responda sem entregar</h4><p>Uma resposta curta pode esconder muita coisa.</p></article>
+          <article class="feature-card feature-coral"><span class="feature-number">03</span><div class="feature-icon">☷</div><h4>Debatam em família</h4><p>Leiam as respostas e tentem encontrar quem não se encaixa.</p></article>
+          <article class="feature-card feature-sage"><span class="feature-number">04</span><div class="feature-icon">✦</div><h4>Votem no suspeito</h4><p>Acertou o Espião? Pontos para os detetives!</p></article>
+        </div>
+      </section>
+    </section>
+  `;
+}
+
+function renderPassScreen() {
+  const p = state.players[state.turnIndex], mascot = getMascot(p.mascotId);
+  return `
+    <section class="stage-card pass-screen animate-card">
+      <div class="stage-topline">
+        <span class="section-kicker">SIGILO TOTAL · PASSE O APARELHO</span>
+        <span class="stage-counter">DOSSIÊ <b>${String(state.turnIndex + 1).padStart(2,'0')}</b> / ${String(state.players.length).padStart(2,'0')}</span>
+      </div>
+      <div class="pass-content">
+        <div class="pass-mascot">${mascot.svg}</div>
+        <div class="pass-copy">
+          <span class="stage-pill">✳ SUA VEZ DE JOGAR</span>
+          <p class="pass-intro">Passe o aparelho para</p>
+          <h2>${esc(p.name)}<span>!</span></h2>
+          <p class="pass-warning"><b>⚠ NINGUÉM MAIS PODE OLHAR.</b><br>Entregue o aparelho só para a pessoa indicada.</p>
+          <button onclick="revealPlayerQuestion()" class="btn-vintage-ink stage-action" type="button">SOU EU, MOSTRAR MINHA PERGUNTA <span>↗</span></button>
+        </div>
       </div>
     </section>
   `;
 }
-function renderPassScreen() {
-  const p=state.players[state.turnIndex],m=getMascot(p.mascotId);
-  return '<section class="vintage-card-double p-6 sm:p-8 text-center animate-card overflow-hidden"><div class="inline-block px-3 py-1 bg-[#2A211F] text-[#EFE3D3] font-condensed font-bold text-xs rounded mb-4">DOSSIÊ '+(state.turnIndex+1)+' DE '+state.players.length+'</div><div class="stage-mascot w-32 h-32 sm:w-36 sm:h-36 mx-auto mb-3 animate-rubber">'+m.svg+'</div><p class="font-condensed font-bold text-sm text-[#2A211F]/80 tracking-widest">PASSE O CELULAR PARA:</p><h2 class="font-poster text-4xl sm:text-5xl my-1 break-words">'+esc(p.name)+'</h2><div class="my-5 p-3.5 rounded-xl bg-[#DFCBB2] border-2 border-[#2A211F] text-xs sm:text-sm font-bold">⚠️ NINGUÉM MAIS PODE OLHAR A TELA AGORA!</div><button onclick="revealPlayerQuestion()" class="w-full py-4 text-lg sm:text-xl btn-vintage-ink">SOU EU, VER MINHA PERGUNTA</button></section>';
-}
+
 function renderSecretScreen() {
-  const p=state.players[state.turnIndex],imp=p.id===state.impostorId;
-  const mascot=getMascot(imp?'espiao':'lupa'),question=imp?state.currentPair.impostor:state.currentPair.majority;
-  return '<section class="vintage-card-double p-5 sm:p-7 animate-card"><div class="flex items-center gap-3 border-b-2 border-[#2A211F] pb-4 mb-4"><div class="role-mascot w-16 h-16 sm:w-20 sm:h-20 shrink-0 animate-rubber">'+mascot.svg+'</div><div class="min-w-0"><span class="inline-block px-2 py-1 rounded text-[10px] font-poster tracking-wider '+(imp?'bg-[#2A211F] text-[#EFE3D3]':'bg-[#DFCBB2] text-[#2A211F] border-2 border-[#2A211F]')+'">'+(imp?'🤫 VOCÊ É O IMPOSTOR!':'🔍 VOCÊ É DETETIVE')+'</span><h2 class="font-poster text-2xl sm:text-3xl truncate mt-1">'+esc(p.name)+'</h2></div></div><div class="p-4 sm:p-5 rounded-xl mb-4 border-2 border-[#2A211F] shadow-[4px_4px_0px_#2A211F] '+(imp?'bg-[#2A211F] text-[#EFE3D3]':'bg-[#DFCBB2] text-[#2A211F]')+'"><div class="font-condensed font-bold text-xs tracking-wider opacity-80 mb-2">'+(imp?'SUA PERGUNTA DISFARÇADA:':'SUA PERGUNTA DA RODADA:')+'</div><p class="font-poster text-xl sm:text-2xl leading-snug">“'+esc(question)+'”</p></div><p class="text-xs bg-[#DFCBB2]/70 border border-[#2A211F]/30 rounded-lg p-3 mb-4 font-bold">'+(imp?'DICA DE ESPIÃO: Misture-se! Dê uma resposta natural que pareça responder à pergunta da maioria.':'DICA DE DETETIVE: Responda sem entregar a pergunta de graça para O Espião!')+'</p><label for="secret-answer-input" class="block font-condensed font-bold text-sm mb-1.5">DIGITE SUA RESPOSTA SECRETA:</label><input id="secret-answer-input" type="text" maxlength="80" autocomplete="off" placeholder="Escreva sua resposta aqui..." class="input-vintage mb-5" onkeydown="if(event.key===\'Enter\')submitPlayerAnswer()"><button onclick="submitPlayerAnswer()" class="w-full py-4 text-lg sm:text-xl btn-vintage-ink">CONFIRMAR E ESCONDER</button></section>';
+  const p = state.players[state.turnIndex], isImpostor = p.id === state.impostorId;
+  const mascot = getMascot(isImpostor ? 'espiao' : 'lupa');
+  const question = isImpostor ? state.currentPair.impostor : state.currentPair.majority;
+  return `
+    <section class="stage-card secret-screen ${isImpostor ? 'is-impostor' : 'is-detective'} animate-card">
+      <div class="stage-topline">
+        <span class="section-kicker">IDENTIDADE CONFIDENCIAL</span>
+        <span class="stage-counter">JOGADOR ${state.turnIndex + 1} / ${state.players.length}</span>
+      </div>
+      <div class="secret-player">
+        <div class="secret-mascot">${mascot.svg}</div>
+        <div class="secret-player-copy">
+          <span class="role-label ${isImpostor ? 'role-spy' : 'role-detective'}">${isImpostor ? '🤫 VOCÊ É O ESPIÃO' : '🔍 VOCÊ É DETETIVE'}</span>
+          <h2>${esc(p.name)}</h2>
+          <p>${isImpostor ? 'Seu disfarce é sua melhor arma.' : 'Descubra o que está fora do lugar.'}</p>
+        </div>
+      </div>
+      <div class="secret-question-card ${isImpostor ? 'question-spy' : 'question-detective'}">
+        <span>${isImpostor ? 'SUA PERGUNTA DISFARÇADA' : 'SUA PERGUNTA DA RODADA'}</span>
+        <p>“${esc(question)}”</p>
+      </div>
+      <div class="secret-tip ${isImpostor ? 'tip-spy' : 'tip-detective'}">
+        <b>✦ DICA</b>
+        <span>${isImpostor ? 'Misture-se! Dê uma resposta que pareça combinar com a pergunta da maioria.' : 'Responda sem entregar a pergunta de graça para o Espião.'}</span>
+      </div>
+      <div class="answer-entry">
+        <label for="secret-answer-input">SUA RESPOSTA SECRETA</label>
+        <input id="secret-answer-input" type="text" maxlength="80" autocomplete="off" placeholder="Escreva uma resposta curta..." class="input-vintage" onkeydown="if(event.key==='Enter')submitPlayerAnswer()">
+        <button onclick="submitPlayerAnswer()" class="btn-vintage-ink stage-action" type="button">CONFIRMAR E ESCONDER <span>↗</span></button>
+      </div>
+    </section>
+  `;
 }
+
 function renderDebateScreen() {
-  const cards=state.players.map(p=>{
-    const m=getMascot(p.mascotId);
-    return '<div class="flex items-center gap-3 bg-[#DFCBB2] border-2 border-[#2A211F] shadow-[3px_3px_0px_#2A211F] rounded-xl p-3"><div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0">'+m.svg+'</div><div class="min-w-0 flex-1"><div class="flex items-center gap-2 flex-wrap"><span class="font-poster text-sm sm:text-base">'+esc(p.name)+'</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-[#EFE3D3] border border-[#2A211F] font-bold">'+m.name+'</span></div><p class="font-dossier font-bold text-base sm:text-lg leading-snug mt-1 break-words">“'+esc(state.answers[p.id]||'—')+'”</p></div></div>';
+  const answers = state.players.map(p => {
+    const mascot = getMascot(p.mascotId);
+    return `
+      <article class="answer-card">
+        <div class="answer-mascot">${mascot.svg}</div>
+        <div class="answer-copy">
+          <div class="answer-name-row"><strong>${esc(p.name)}</strong><span>${mascot.name}</span></div>
+          <p>“${esc(state.answers[p.id] || '—')}”</p>
+        </div>
+      </article>
+    `;
   }).join('');
-  return '<section class="vintage-card-double p-5 sm:p-7 animate-card"><div class="text-center mb-4"><div class="ribbon-banner font-poster text-xs sm:text-sm mb-4">MESA DE DEBATE & INVESTIGAÇÃO</div><div class="text-xs font-condensed font-bold opacity-75">A PERGUNTA DA MAIORIA ERA:</div><div class="mt-2 p-4 rounded-xl bg-[#2A211F] text-[#EFE3D3] border-2 border-[#2A211F] shadow-[4px_4px_0px_#C9B299]"><p class="font-poster text-xl sm:text-2xl leading-snug">“'+esc(state.currentPair.majority)+'”</p></div></div><p class="text-xs text-center font-bold mb-3">Leiam todas as respostas em voz alta! Quem respondeu algo estranho por ter recebido outra pergunta?</p><div class="space-y-2.5 max-h-72 overflow-y-auto pr-1 mb-5">'+cards+'</div><button onclick="startVoting()" class="w-full py-4 text-lg sm:text-xl btn-vintage-ink">IR PARA A VOTAÇÃO SECRETA</button></section>';
+  return `
+    <section class="stage-card debate-screen animate-card">
+      <div class="stage-topline">
+        <span class="section-kicker">MESA DE DEBATE · RODADA #${state.round}</span>
+        <span class="stage-pill">TODAS AS RESPOSTAS NA MESA</span>
+      </div>
+      <div class="debate-heading">
+        <span>PERGUNTA DA MAIORIA</span>
+        <h2>Agora juntem as pistas.</h2>
+        <p>Leiam as respostas em voz alta. Quem parece ter respondido outra coisa?</p>
+      </div>
+      <div class="majority-question-card"><span>OS DETETIVES RESPONDERAM A:</span><p>“${esc(state.currentPair.majority)}”</p></div>
+      <div class="answer-list">${answers}</div>
+      <button onclick="startVoting()" class="btn-vintage-ink stage-action" type="button">IR PARA A VOTAÇÃO SECRETA <span>↗</span></button>
+    </section>
+  `;
 }
+
 function renderVotePassScreen() {
-  const p=state.players[state.turnIndex],m=getMascot(p.mascotId);
-  return '<section class="vintage-card-double p-6 sm:p-8 text-center animate-card"><div class="inline-block px-3 py-1 bg-[#2A211F] text-[#EFE3D3] font-condensed font-bold text-xs rounded mb-4">URNA SECRETA • VOTO '+(state.turnIndex+1)+' DE '+state.players.length+'</div><div class="stage-mascot w-28 h-28 sm:w-32 sm:h-32 mx-auto mb-3 animate-rubber">'+m.svg+'</div><p class="font-condensed font-bold text-sm opacity-80 tracking-widest">VEZ DE VOTAR:</p><h2 class="font-poster text-4xl sm:text-5xl mt-1 mb-6 break-words">'+esc(p.name)+'</h2><div class="bg-[#DFCBB2] border-2 border-[#2A211F] rounded-xl p-3 text-xs font-bold mb-5">Passe o aparelho sem mostrar seu voto aos outros jogadores.</div><button onclick="openVoteScreen()" class="w-full py-4 text-lg sm:text-xl btn-vintage-ink">ABRIR URNA DE VOTAÇÃO</button></section>';
+  const p = state.players[state.turnIndex], mascot = getMascot(p.mascotId);
+  return `
+    <section class="stage-card pass-screen vote-pass-screen animate-card">
+      <div class="stage-topline">
+        <span class="section-kicker">URNA FECHADA · VOTO SECRETO</span>
+        <span class="stage-counter">VOTO ${state.turnIndex + 1} / ${state.players.length}</span>
+      </div>
+      <div class="pass-content">
+        <div class="pass-mascot">${mascot.svg}</div>
+        <div class="pass-copy">
+          <span class="stage-pill stage-pill-coral">✦ SUA VEZ DE ACUSAR</span>
+          <p class="pass-intro">Passe o aparelho para</p>
+          <h2>${esc(p.name)}<span>.</span></h2>
+          <p class="pass-warning">O voto é individual e secreto. Não deixe ninguém espiar sua escolha.</p>
+          <button onclick="openVoteScreen()" class="btn-vintage-ink stage-action" type="button">ABRIR URNA DE VOTAÇÃO <span>↗</span></button>
+        </div>
+      </div>
+    </section>
+  `;
 }
+
 function renderVoteCastScreen() {
-  const voter=state.players[state.turnIndex],candidates=state.players.filter(p=>p.id!==voter.id);
-  const buttons=candidates.map(c=>{
-    const m=getMascot(c.mascotId),answer=state.answers[c.id]||'';
-    return '<button onclick="castVote(\''+c.id+'\')" class="w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-[#DFCBB2] hover:bg-[#2A211F] hover:text-[#EFE3D3] border-2 border-[#2A211F] shadow-[3px_3px_0px_#2A211F] transition text-left group"><div class="flex items-center gap-3 min-w-0"><div class="w-12 h-12 shrink-0">'+m.svg+'</div><div class="min-w-0"><div class="font-poster text-lg leading-none truncate">'+esc(c.name)+'</div><div class="text-xs font-dossier opacity-85 truncate mt-1">Respondeu: “'+esc(answer)+'”</div></div></div><span class="px-3 py-1.5 rounded bg-[#EFE3D3] text-[#2A211F] border-2 border-[#2A211F] font-poster text-xs shrink-0">ACUSAR</span></button>';
+  const voter = state.players[state.turnIndex];
+  const candidates = state.players.filter(p => p.id !== voter.id);
+  const buttons = candidates.map(candidate => {
+    const mascot = getMascot(candidate.mascotId), answer = state.answers[candidate.id] || '';
+    return `
+      <button onclick="castVote('${candidate.id}')" class="vote-candidate" type="button">
+        <span class="vote-candidate-avatar">${mascot.svg}</span>
+        <span class="vote-candidate-copy">
+          <strong>${esc(candidate.name)}</strong>
+          <small>Respondeu: “${esc(answer)}”</small>
+        </span>
+        <span class="vote-action">ACUSAR <b>↗</b></span>
+      </button>
+    `;
   }).join('');
-  return '<section class="vintage-card-double p-5 sm:p-7 animate-card"><div class="border-b-2 border-[#2A211F] pb-3 mb-4"><span class="font-condensed font-bold text-xs opacity-75">VOTO SECRETO DE '+esc(voter.name)+'</span><h2 class="font-poster text-2xl sm:text-3xl leading-none mt-1">QUEM É O IMPOSTOR?</h2><p class="text-xs mt-2 opacity-75">Escolha uma pessoa. Seu voto não poderá ser alterado.</p></div><div class="space-y-3 max-h-80 overflow-y-auto pr-1">'+buttons+'</div></section>';
+  return `
+    <section class="stage-card vote-cast-screen animate-card">
+      <div class="stage-topline">
+        <span class="section-kicker">SUA ESCOLHA NÃO SERÁ MOSTRADA</span>
+        <span class="stage-counter">VOTO ${state.turnIndex + 1} / ${state.players.length}</span>
+      </div>
+      <div class="vote-heading">
+        <span class="stage-pill stage-pill-coral">URNA SECRETA</span>
+        <h2>Quem está blefando, ${esc(voter.name)}?</h2>
+        <p>Escolha quem você acredita ser o Espião. Não dá para trocar o voto depois.</p>
+      </div>
+      <div class="vote-candidate-list">${buttons}</div>
+    </section>
+  `;
 }
+
 function renderResultScreen() {
-  const impostor=state.players.find(p=>p.id===state.impostorId);
-  const caught=state.roundOutcome.impostorCaught,counts=state.roundOutcome.voteCounts;
-  const ranking=[...state.players].sort((a,b)=>b.score-a.score);
-  const rows=ranking.map((p,index)=>{
-    const isImp=p.id===state.impostorId,votes=counts[p.id]||0;
-    const earned=isImp?(!caught?'+200':'+0'):(state.votes[p.id]===state.impostorId?'+100':'+0');
-    const m=getMascot(p.mascotId);
-    return '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border-2 border-[#2A211F] '+(isImp?'bg-[#2A211F] text-[#EFE3D3]':'bg-[#DFCBB2] text-[#2A211F]')+'"><div class="flex items-center gap-2 min-w-0"><span class="font-poster text-base w-6 text-center shrink-0">'+(index===0?'★':(index+1)+'º')+'</span><div class="w-10 h-10 shrink-0">'+m.svg+'</div><div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="font-poster text-sm sm:text-base truncate">'+esc(p.name)+'</span>'+(isImp?'<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#EFE3D3] text-[#2A211F] font-poster">ESPIÃO</span>':'')+'</div><div class="text-[11px] opacity-85">'+votes+' voto(s) • <strong>'+earned+' PTS</strong></div></div></div><div class="font-poster text-lg sm:text-xl shrink-0">'+p.score+' PTS</div></div>';
+  const impostor = state.players.find(p => p.id === state.impostorId);
+  const caught = state.roundOutcome.impostorCaught, counts = state.roundOutcome.voteCounts;
+  const ranking = [...state.players].sort((a,b) => b.score - a.score);
+  const rows = ranking.map((p,index) => {
+    const isImpostor = p.id === state.impostorId, votes = counts[p.id] || 0;
+    const earned = isImpostor ? (!caught ? '+200' : '+0') : (state.votes[p.id] === state.impostorId ? '+100' : '+0');
+    const mascot = getMascot(p.mascotId);
+    return `
+      <div class="ranking-row ${isImpostor ? 'ranking-spy' : ''}">
+        <span class="ranking-position">${index === 0 ? '★' : (index + 1) + 'º'}</span>
+        <span class="ranking-mascot">${mascot.svg}</span>
+        <span class="ranking-player"><strong>${esc(p.name)}</strong><small>${votes} voto(s) · ${earned} PTS ${isImpostor ? '· ESPIÃO' : ''}</small></span>
+        <b class="ranking-total">${p.score} <small>PTS</small></b>
+      </div>
+    `;
   }).join('');
-  return '<section class="vintage-card-double p-5 sm:p-7 animate-card overflow-hidden"><div class="relative rounded-xl bg-[#453835] text-[#EFE3D3] border-2 border-[#2A211F] p-4 text-center mb-4 overflow-hidden"><div class="action-sunburst absolute inset-0 pointer-events-none"></div><div class="relative z-10"><div class="ribbon-banner font-poster text-sm sm:text-base tracking-widest mb-2">IMPOSTOR!</div><div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto my-1 animate-rubber">'+getMascot('espiao').svg+'</div><h2 class="font-poster text-2xl sm:text-3xl tracking-wide">O ESPIÃO ERA '+esc(impostor.name)+'!</h2><div class="mt-2 inline-block px-3 py-1 rounded bg-[#EFE3D3] text-[#2A211F] border-2 border-[#2A211F] font-condensed font-bold text-xs sm:text-sm">'+(caught?'🔍 A FAMÍLIA DESMASCAROU O ESPIÃO!':'🎩 O ESPIÃO ENGANOU TODO MUNDO!')+'</div></div></div><div class="vintage-subcard p-3.5 mb-4 text-center"><div class="font-condensed font-bold text-xs opacity-75">A PERGUNTA SECRETA QUE O ESPIÃO RECEBEU ERA:</div><p class="font-poster text-base sm:text-lg mt-1">“'+esc(state.currentPair.impostor)+'”</p><div class="text-xs font-bold opacity-80 mt-2">Resposta dele: “'+esc(state.answers[impostor.id]||'')+'”</div></div><div class="mb-5"><h3 class="font-poster text-base mb-2">PLACAR DO CLUBE DO BLEFE</h3><div class="space-y-2 max-h-52 overflow-y-auto pr-1">'+rows+'</div></div><div class="flex flex-col sm:flex-row gap-3"><button onclick="state.screen=\'setup\';render()" class="py-3.5 px-4 btn-vintage">VOLTAR AO LOBBY</button><button onclick="startNewRound()" class="flex-1 py-3.5 px-5 text-lg btn-vintage-ink">PRÓXIMA RODADA</button></div></section>';
+  return `
+    <section class="stage-card result-screen animate-card">
+      <div class="result-hero ${caught ? 'result-caught' : 'result-escaped'}">
+        <span class="result-kicker">${caught ? 'O CLUBE FEZ JUSTIÇA' : 'O BLEFE FOI PERFEITO'}</span>
+        <div class="result-mascot">${getMascot('espiao').svg}</div>
+        <div class="result-ribbon">${caught ? 'ESPIÃO DESMASCARADO!' : 'O ESPIÃO ESCAPOU!'}</div>
+        <h2>Era ${esc(impostor.name)}!</h2>
+        <p>${caught ? 'A família descobriu quem estava com a pergunta diferente.' : 'Ninguém conseguiu descobrir quem estava com a pergunta diferente.'}</p>
+      </div>
+      <div class="result-question">
+        <span>A PERGUNTA SECRETA DO ESPIÃO</span>
+        <p>“${esc(state.currentPair.impostor)}”</p>
+        <small>Resposta dele: “${esc(state.answers[impostor.id] || '')}”</small>
+      </div>
+      <section class="scoreboard-section">
+        <div class="scoreboard-heading"><div><span class="section-kicker">PONTOS ACUMULADOS</span><h3>Placar do clube</h3></div><span class="scoreboard-trophy">♛</span></div>
+        <div class="ranking-list">${rows}</div>
+      </section>
+      <div class="result-actions">
+        <button onclick="state.screen='setup';render()" class="btn-vintage stage-secondary-action" type="button">VOLTAR AO LOBBY</button>
+        <button onclick="startNewRound()" class="btn-vintage-ink stage-action" type="button">PRÓXIMA RODADA <span>↗</span></button>
+      </div>
+    </section>
+  `;
 }
+
 function render() {
   const app=document.getElementById('app-container');
   document.getElementById('header-round-badge').textContent=state.round>0?'RODADA #'+state.round:'JOGO DA FAMÍLIA';
