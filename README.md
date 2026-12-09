@@ -1,21 +1,16 @@
-# Clube do Blefe — design
+# Clube do Blefe — jogo da família
 
-Este repositório contém a camada visual vintage preparada para o jogo **Clube do Blefe**.
+Jogo presencial para 3 a 10 pessoas, usando um único aparelho que passa de mão em mão.
 
-## Arquivos
+## Arquivos do projeto
 
-- `clube-do-blefe-design.css`: estilos visuais para os componentes do jogo.
-- `INTEGRAR-DESIGN-CLUBE-DO-BLEFE.txt`: instruções para adicionar a folha de estilos ao `index.html`.
-- `clube-do-blefe-design.zip`: pacote compactado com o CSS e as instruções.
+- `index.html`: jogo completo, com cadastro, perguntas secretas, respostas, debate, votação, revelação e placar.
+- `clube-do-blefe-design.css`: camada adicional de acabamento visual vintage, carregada pelo próprio `index.html`.
+- `clube-do-blefe-design.zip`: pacote compactado com os arquivos de design.
+- `INTEGRAR-DESIGN-CLUBE-DO-BLEFE.txt`: informação sobre a integração.
 
-## Como integrar
+## Como executar
 
-Coloque o arquivo CSS na mesma pasta do `index.html` original e adicione dentro de `<head>`, depois do bloco `<style>` existente:
+Abra `index.html` no navegador ou publique o repositório com GitHub Pages. O HTML já carrega `clube-do-blefe-design.css`; mantenha os dois arquivos na mesma pasta.
 
-```html
-<link rel="stylesheet" href="clube-do-blefe-design.css">
-```
-
-A camada CSS foi preparada para refinar a aparência sem alterar JavaScript, regras, perguntas, pontuação ou os SVGs dos três mascotes.
-
-> **Estado atual:** este repositório ainda não contém o `index.html` do jogo. Portanto, os arquivos de design estão guardados aqui, mas o jogo ainda não está integrado nem publicado por este repositório.
+O jogo mantém os mascotes em SVG, banco de perguntas, perguntas personalizadas, distribuição de papel, coleta de respostas, votação secreta, cálculo de pontos, efeitos sonoros e confetes. O estado da partida fica na memória da página e é reiniciado ao recarregar o navegador.
