@@ -17,32 +17,33 @@
   </style>
   <link rel="stylesheet" href="clube-do-blefe-design.css">
 </head>
-<body class="club-body">
+<body>
+  <div class="page-paper">
   <canvas id="confetti-canvas" class="fixed inset-0 z-50 pointer-events-none"></canvas>
 
   <header class="topbar">
-    <button onclick="confirmReturnHome()" class="brand-lockup" title="Voltar ao lobby" aria-label="Clube do Blefe — voltar ao lobby">
-      <span id="header-logo-mascot" class="brand-mascot"></span>
-      <span class="brand-copy">
-        <span class="brand-wordmark">CLUBE <b>DO BLEFE</b><i>!</i></span>
-        <span class="brand-subtitle">DESENHA. CHUTA. ACERTA.</span>
-      </span>
+    <button class="brand" type="button" onclick="confirmReturnHome()" aria-label="Clube do Blefe — voltar ao lobby">
+      <img class="brand-mascot-mini" src="./assets/mascote-caneca-cafe.webp" alt="">
+      <span>CLUBE DO BLEFE<span class="brand-bang">!</span></span>
+      <span class="brand-spark" aria-hidden="true">✦</span>
     </button>
-
-    <div class="topbar-right">
+    <nav class="main-nav" aria-label="Navegação principal">
+      <button class="nav-link active" type="button" onclick="confirmReturnHome()">Lobby</button>
+      <button class="nav-link" type="button" onclick="openModal('modal-rules')">Como jogar</button>
+      <button class="nav-link nav-join" type="button" onclick="openModal('modal-custom-q')">Nova pergunta <span>＋</span></button>
+    </nav>
+    <div class="topbar-status">
       <span id="header-round-badge" class="topbar-round">JOGO DA FAMÍLIA</span>
-      <div class="topbar-actions">
-        <button id="btn-sound" onclick="toggleSound()" class="topbar-icon" aria-label="Alternar som" title="Som">
-          <span id="sound-icon">🔊</span>
-        </button>
-        <button onclick="openModal('modal-rules')" class="topbar-rules">REGRAS <span aria-hidden="true">↗</span></button>
-      </div>
+      <button id="btn-sound" class="player-pill sound-pill" type="button" onclick="toggleSound()" aria-label="Alternar som" title="Som">
+        <span class="avatar avatar-yellow small" id="sound-icon">🔊</span>
+        <span>Som</span>
+      </button>
     </div>
   </header>
 
   <main id="app-container" class="main-content"></main>
 
-  <footer class="club-footer"><span><b>CLUBE DO BLEFE!</b> · JOGO DA FAMÍLIA</span><span>PASSE O APARELHO NA RODA · PROIBIDO ESPIAR O DOSSIÊ ALHEIO <i>✳</i></span></footer>
+  <footer class="footer"><span><b>Clube do Blefe!</b> Feito para jogar junto e desconfiar de todo mundo.</span><span>Passe o aparelho na roda. Proibido espiar o dossiê alheio. <i>✳</i></span></footer>
 
   <div id="modal-rules" class="fixed inset-0 bg-[#1A1311]/85 z-50 hidden items-center justify-center p-4">
     <div class="vintage-card-double max-w-md w-full p-6 animate-card">
@@ -92,9 +93,30 @@
 'use strict';
 
 const MASCOTS = [
-  {id:"lupa",name:"INSPETOR LUPA",roleTag:"DETETIVE",desc:"Sempre de olho nas pistas",svg:'<span class="mascot-image mascot-image-lupa" role="img" aria-label="Inspetor Lupa"></span>'},
-  {id:"espiao",name:"O ESPIÃO",roleTag:"IMPOSTOR",desc:"Mestre do disfarce e do blefe",svg:'<span class="mascot-image mascot-image-espiao" role="img" aria-label="O Espião"></span>'},
-  {id:"caneca",name:"CANECA CAFÉ",roleTag:"ANFITRIÃO",desc:"Alma da festa e bom de papo",svg:'<span class="mascot-image mascot-image-caneca" role="img" aria-label="Caneca Café"></span>'}
+  {
+    id: "lupa",
+    name: "INSPETOR LUPA",
+    roleTag: "DETETIVE",
+    desc: "Sempre de olho nas pistas",
+    image: "./assets/mascote-inspetor-lupa.webp",
+    svg: '<img class="mascot-art" src="./assets/mascote-inspetor-lupa.webp" alt="Inspetor Lupa" loading="lazy">'
+  },
+  {
+    id: "espiao",
+    name: "O ESPIÃO",
+    roleTag: "IMPOSTOR",
+    desc: "Mestre do disfarce e do blefe",
+    image: "./assets/mascote-o-espiao.webp",
+    svg: '<img class="mascot-art" src="./assets/mascote-o-espiao.webp" alt="O Espião" loading="lazy">'
+  },
+  {
+    id: "caneca",
+    name: "CANECA CAFÉ",
+    roleTag: "ANFITRIÃO",
+    desc: "Alma da festa e bom de papo",
+    image: "./assets/mascote-caneca-cafe.webp",
+    svg: '<img class="mascot-art" src="./assets/mascote-caneca-cafe.webp" alt="Caneca Café" loading="lazy">'
+  }
 ];
 
 const DEFAULT_QUESTION_PAIRS = [
@@ -216,7 +238,7 @@ function launchVintageConfetti() {
   canvas.width=window.innerWidth*dpr; canvas.height=window.innerHeight*dpr;
   canvas.style.width=window.innerWidth+'px'; canvas.style.height=window.innerHeight+'px';
   ctx.scale(dpr,dpr);
-  const colors=['#EFE3D3','#DFCBB2','#C9B299','#2A211F'];
+  const colors=['#F4EFE6','#E5A93C','#D9534F','#789A76','#2E6F5E'];
   const pieces=Array.from({length:85},()=>({
     x:Math.random()*window.innerWidth,y:Math.random()*-window.innerHeight,
     w:Math.random()*10+5,h:Math.random()*6+3,color:colors[Math.floor(Math.random()*colors.length)],
@@ -314,89 +336,158 @@ function calculateScoresAndFinish() {
 function mascotCard(m) {
   const selected = state.selectedMascotId === m.id;
   return `
-    <button type="button" class="mascot-select-card ${selected?'is-selected':''}"
-      onclick="selectMascot('${m.id}')" aria-pressed="${selected}">
-      <span class="mascot-select-image">${m.svg}</span>
-      <strong>${m.name}</strong><small>${m.roleTag}</small>
-      <span class="mascot-select-state">${selected?'✓ ESCOLHIDO':'ESCOLHER'}</span>
-    </button>`;
+    <button type="button" onclick="selectMascot('${m.id}')"
+      class="mascot-select-card ${selected ? 'is-selected' : ''}"
+      aria-pressed="${selected}" aria-label="Escolher ${m.name}">
+      <span class="mascot-select-image">
+        <img src="${m.image}" alt="${m.name}" loading="lazy">
+      </span>
+      <span class="mascot-select-name">${m.name}</span>
+      <span class="mascot-select-role">${m.roleTag}</span>
+      <span class="mascot-select-description">${m.desc}</span>
+      <span class="mascot-select-state">${selected ? '✓ ESCOLHIDO' : 'ESCOLHER'}</span>
+    </button>
+  `;
 }
 
 function renderSetupScreen() {
   const playersHTML = state.players.length ? `
-    <div class="roster-grid">${state.players.map(p => {
-      const mascot=getMascot(p.mascotId);
-      return `<article class="roster-player">
-        <span class="roster-avatar">${mascot.svg}</span>
-        <span class="roster-player-copy"><strong>${esc(p.name)}</strong><small>${mascot.name}${p.score?' · '+p.score+' PTS':''}</small></span>
-        <button class="roster-remove" onclick="removePlayer('${p.id}')" aria-label="Remover ${esc(p.name)}">×</button>
-      </article>`;
-    }).join('')}</div>`
-    : `<div class="roster-empty"><span>♧</span><strong>A mesa ainda está vazia.</strong><p>Cadastre de 3 a 10 pessoas para começar.</p></div>`;
+    <div class="roster-grid">
+      ${state.players.map(p => {
+        const mascot = getMascot(p.mascotId);
+        return `
+          <article class="roster-player animate-card">
+            <span class="roster-avatar">${mascot.svg}</span>
+            <span class="roster-player-copy">
+              <strong>${esc(p.name)}</strong>
+              <small>${mascot.name}${p.score ? ' · ' + p.score + ' PTS' : ''}</small>
+            </span>
+            <button onclick="removePlayer('${p.id}')" class="roster-remove"
+              type="button" title="Remover jogador" aria-label="Remover ${esc(p.name)}">×</button>
+          </article>
+        `;
+      }).join('')}
+    </div>`
+    : `
+      <div class="roster-empty">
+        <span class="empty-doodle">♧</span>
+        <strong>A mesa ainda está vazia.</strong>
+        <p>Cadastre pelo menos três pessoas para começar.</p>
+      </div>
+    `;
 
   return `
     <section class="home-view animate-card">
       <section class="hero">
         <div class="hero-copy">
-          <div class="eyebrow">✳ UM JOGO DE SEGREDOS E SUSPEITAS</div>
+          <div class="eyebrow"><span class="eyebrow-spark">✳</span> UM JOGO DE SEGREDOS, SUSPEITAS E BLEFES</div>
           <h1>Uma pergunta.<br>Várias respostas.<br><span class="marker-word">Um espião.</span></h1>
           <p>Todo mundo recebe uma pergunta… menos uma pessoa. Descubra quem está blefando antes que seja tarde!</p>
           <div class="hero-actions">
-            <button class="button button-primary" onclick="document.getElementById('player-name-input').focus()">▶ Montar a roda ↗</button>
-            <button class="button button-secondary" onclick="openModal('modal-custom-q')">＋ Criar pergunta</button>
+            <button class="button button-primary button-large"
+              onclick="document.getElementById('player-name-input').focus()" type="button">
+              <span class="play-icon">▶</span> Montar a roda <span class="button-arrow">↗</span>
+            </button>
+            <button class="button button-secondary button-large"
+              onclick="openModal('modal-custom-q')" type="button">
+              <span class="plus-icon">＋</span> Criar pergunta
+            </button>
           </div>
-          <div class="hero-footnote"><b>3 — 10</b> jogadores · Um aparelho · Um impostor</div>
+          <div class="hero-footnote">
+            <span class="mini-avatars"><i>3</i><i>—</i><i>10</i><i>✦</i></span>
+            <span>De 3 a 10 jogadores. Um aparelho. Um impostor.</span>
+          </div>
         </div>
-        <div class="hero-mascot-stage">
-          <div class="mascot-callout">Conheça a turma! ✦</div>
-          <div class="hero-poster-frame">
-            <img class="hero-mascot-poster" src="./assets/mascotes-oficiais-original.webp"
-              alt="Imagem original dos mascotes: Inspetor Lupa, O Espião e Caneca Café"
-              width="1344" height="756" fetchpriority="high">
+
+        <div class="hero-mascot-stage" aria-label="Os três mascotes oficiais do Clube do Blefe">
+          <div class="mascot-orbit orbit-one"></div>
+          <div class="mascot-orbit orbit-two"></div>
+          <div class="mascot-callout">Conheça a turma! <span>✦</span></div>
+          <div class="hero-mascot-trio">
+            <img src="./assets/mascote-inspetor-lupa.webp" alt="Inspetor Lupa" class="hero-mascot hero-mascot-lupa" fetchpriority="high">
+            <img src="./assets/mascote-o-espiao.webp" alt="O Espião" class="hero-mascot hero-mascot-espiao" fetchpriority="high">
+            <img src="./assets/mascote-caneca-cafe.webp" alt="Caneca Café" class="hero-mascot hero-mascot-caneca" fetchpriority="high">
           </div>
-          <div class="mascot-caption">✳ Três personagens. Só um blefa.</div>
+          <div class="mascot-caption"><span>✳</span> Três personagens. Só um blefa.</div>
         </div>
       </section>
 
       <section class="how-section">
-        <div class="section-heading"><div><span>É FÁCIL ENTRAR NO JOGO</span><h2>Como funciona?</h2></div><i>psiu… tem alguém mentindo ✦</i></div>
+        <div class="section-heading">
+          <div><span class="section-kicker">É FÁCIL ENTRAR NO JOGO</span><h2>Como funciona?</h2></div>
+          <span class="heading-doodle">psiu… tem alguém mentindo ✦</span>
+        </div>
         <div class="feature-grid">
-          <article class="feature-card feature-purple"><b>01</b><span>♧</span><h3>Monte a roda</h3><p>Cadastrem de 3 a 10 pessoas e cada uma escolhe seu mascote.</p></article>
-          <article class="feature-card feature-yellow"><b>02</b><span>✉</span><h3>Leia em segredo</h3><p>Detetives recebem a mesma pergunta. O Espião recebe outra.</p></article>
-          <article class="feature-card feature-coral"><b>03</b><span>⌕</span><h3>Responda e debata</h3><p>Todo mundo responde. Depois, descubram quem está estranho.</p></article>
-          <article class="feature-card feature-green"><b>04</b><span>♛</span><h3>Vote e revele</h3><p>Acusem em segredo e descubram quem enganou a família.</p></article>
+          <article class="feature-card feature-purple">
+            <span class="feature-number">01</span><div class="feature-icon">♧</div>
+            <h3>Monte a roda</h3><p>Cadastrem de 3 a 10 pessoas e cada uma escolhe seu mascote.</p>
+          </article>
+          <article class="feature-card feature-yellow">
+            <span class="feature-number">02</span><div class="feature-icon">✉</div>
+            <h3>Leia em segredo</h3><p>Detetives recebem a mesma pergunta. O Espião recebe outra.</p>
+          </article>
+          <article class="feature-card feature-coral">
+            <span class="feature-number">03</span><div class="feature-icon">⌕</div>
+            <h3>Responda e debata</h3><p>Todo mundo responde. Depois, tentem descobrir quem está estranho.</p>
+          </article>
+          <article class="feature-card feature-green">
+            <span class="feature-number">04</span><div class="feature-icon">♛</div>
+            <h3>Vote e revele</h3><p>Acusem em segredo e descubram quem enganou a família.</p>
+          </article>
         </div>
       </section>
 
       <section class="setup-section" id="setup">
-        <div class="section-heading"><div><span>A PARTIDA COMEÇA AQUI</span><h2>Prepare sua mesa ✳</h2></div><i>escolha seu personagem</i></div>
+        <div class="section-heading">
+          <div><span class="section-kicker">A PARTIDA COMEÇA AQUI</span><h2>Prepare sua mesa <span class="title-star">✦</span></h2></div>
+          <span class="heading-doodle">escolha seu personagem</span>
+        </div>
         <div class="setup-workbench">
-          <section class="setup-card">
-            <div class="setup-card-heading"><b>01</b><div><small>PRIMEIRO PASSO</small><h3>Escolha seu mascote</h3></div></div>
-            <div class="mascot-select-grid">${MASCOTS.map(mascotCard).join('')}</div>
-            <div class="form-divider">DEPOIS, IDENTIFIQUE-SE</div>
-            <label for="player-name-input">SEU NOME OU APELIDO</label>
-            <div class="player-add-row">
-              <input id="player-name-input" type="text" maxlength="18" placeholder="Ex.: Nick, Abraão, Ellen..."
-                class="input-vintage" autocomplete="off" onkeydown="if(event.key==='Enter')addPlayer()">
-              <button class="button button-secondary add-player-button" onclick="addPlayer()" ${state.players.length>=10?'disabled':''}>＋ Entrar</button>
+          <section class="setup-card setup-form-card">
+            <div class="setup-card-heading">
+              <span class="step-number">01</span>
+              <div><span class="card-kicker">PRIMEIRO PASSO</span><h3>Escolha seu mascote</h3></div>
             </div>
-            <p class="field-note">ⓘ O aparelho passa de mão em mão. Cada pessoa verá somente sua pergunta.</p>
-            <button class="custom-question-link" onclick="openModal('modal-custom-q')">＋ Adicionar perguntas personalizadas</button>
+            <p class="setup-card-intro">Qual personagem vai representar você nesta rodada?</p>
+            <div class="mascot-select-grid">${MASCOTS.map(mascotCard).join('')}</div>
+            <div class="form-divider"><span>DEPOIS, IDENTIFIQUE-SE</span></div>
+            <label for="player-name-input" class="field-label">SEU NOME OU APELIDO</label>
+            <div class="player-add-row">
+              <input id="player-name-input" type="text" maxlength="18"
+                placeholder="Ex.: Nick, Abraão, Ellen..." class="input-vintage"
+                autocomplete="off" onkeydown="if(event.key==='Enter')addPlayer()">
+              <button onclick="addPlayer()" ${state.players.length >= 10 ? 'disabled' : ''}
+                class="button button-secondary add-player-button" type="button">＋ Entrar</button>
+            </div>
+            <p class="field-note">ⓘ O aparelho passa de mão em mão. Cada pessoa verá somente sua própria pergunta.</p>
+            <button onclick="openModal('modal-custom-q')" class="custom-question-link" type="button">
+              ＋ Adicionar perguntas personalizadas
+            </button>
           </section>
+
           <section class="setup-card roster-card">
-            <div class="roster-heading"><div class="setup-card-heading"><b>02</b><div><small>SUA EQUIPE</small><h3>Jogadores inscritos</h3></div></div><span class="roster-count"><strong>${state.players.length}</strong>/10</span></div>
-            <div class="roster-status ${state.players.length>=3?'is-ready':''}">● ${state.players.length<3?'Faltam '+(3-state.players.length)+' para começar':'Todo mundo pronto para jogar!'}</div>
+            <div class="roster-heading">
+              <div class="setup-card-heading">
+                <span class="step-number step-number-green">02</span>
+                <div><span class="card-kicker">SUA EQUIPE</span><h3>Jogadores inscritos</h3></div>
+              </div>
+              <span class="roster-count"><b>${state.players.length}</b><i>/10</i></span>
+            </div>
+            <div class="roster-status ${state.players.length >= 3 ? 'is-ready' : ''}">
+              <span class="online-dot"></span>
+              ${state.players.length < 3 ? 'Faltam ' + (3-state.players.length) + ' para começar' : 'Todo mundo pronto para jogar!'}
+            </div>
             ${playersHTML}
-            <div class="roster-limits"><span>✳ Mínimo de 3 jogadores</span><span>Máximo de 10</span></div>
-            <button class="button button-primary button-block start-game-button" onclick="startNewRound()" ${state.players.length<3?'disabled':''}>
-              ${state.round?'Próxima rodada':'Começar partida'} <span>→</span>
+            <div class="roster-footer"><span>✳ Mínimo de 3 jogadores</span><span>Máximo de 10</span></div>
+            <button onclick="startNewRound()" ${state.players.length < 3 ? 'disabled' : ''}
+              class="button button-primary button-block button-large start-game-button" type="button">
+              ${state.round ? 'Próxima rodada' : 'Começar partida'} <span>→</span>
             </button>
           </section>
         </div>
       </section>
-      <footer class="home-footer"><span><b>Clube do Blefe!</b> Feito para jogar junto e desconfiar de todo mundo.</span><span>Desenha. Chuta. Acerta. ✳</span></footer>
-    </section>`;
+    </section>
+  `;
 }
 
 function renderPassScreen() {
@@ -594,14 +685,12 @@ function render() {
   };
   app.innerHTML=(screens[state.screen]||renderSetupScreen)();
 }
-window.addEventListener('DOMContentLoaded',()=>{
-  document.getElementById('header-logo-mascot').innerHTML=getMascot('caneca').svg;
-  render();
-});
+window.addEventListener('DOMContentLoaded',()=>{ render(); });
 window.addEventListener('resize',()=>{
   const canvas=document.getElementById('confetti-canvas');
   if (canvas) {canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
 });
 </script>
+  </div>
 </body>
 </html>

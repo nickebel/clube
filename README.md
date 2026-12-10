@@ -1,15 +1,30 @@
-# Clube do Blefe — jogo da família
+# Clube do Blefe
 
-A interface foi reconstruída com referência ao Riscou!: hero editorial, tipografia Fredoka/DM Sans, cartões arredondados com sombras táteis e comportamento responsivo para computador, tablet e celular.
+**Uma pergunta. Várias respostas. Um espião.**
 
-## Mascotes originais
-Os três personagens não foram redesenhados nem alterados. O lobby usa o arquivo original enviado, e os avatares são recortes CSS do mesmo arquivo, sem filtros ou recoloração.
+Jogo presencial para 3 a 10 pessoas, com um aparelho que passa de mão em mão.
 
-Coloque a imagem original em `assets/mascotes-oficiais-original.webp` para carregar o pôster e os recortes dos personagens.
+## Visual
 
-## Arquivos
-- `index.html`: telas e mecânicas.
-- `clube-do-blefe-design.css`: identidade visual responsiva.
-- `assets/mascotes-oficiais-original.webp`: imagem original dos mascotes.
+A interface usa a folha de estilos original do projeto Riscou! como base — cabeçalho, tipografia, cartões, botões, cores, espaçamentos e comportamento responsivo. O lobby e todas as etapas da partida têm componentes próprios que seguem a mesma linguagem visual.
 
-GitHub Pages: https://nickebel.github.io/clube/
+## Mascotes
+
+Os três personagens são arquivos de imagem individuais, derivados da arte original enviada. Não há desenhos SVG, recortes de um pôster único, filtros ou recoloração.
+
+- `assets/mascote-inspetor-lupa.webp`
+- `assets/mascote-o-espiao.webp`
+- `assets/mascote-caneca-cafe.webp`
+
+## Funcionalidades preservadas
+
+- Cadastro de 3 a 10 jogadores e escolha de mascote.
+- Sorteio de um Espião por rodada.
+- Perguntas secretas diferentes para detetives e Espião.
+- Respostas individuais, debate e votação secreta.
+- Revelação do Espião e pontuação acumulada.
+- Perguntas padrão e perguntas personalizadas.
+
+## Publicação
+
+https://nickebel.github.io/clube/
