@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#453630">
+  <meta name="theme-color" content="#2E6F5E">
   <meta name="description" content="Clube do Blefe — Desenha. Chuta. Acerta. Um jogo de perguntas, disfarces e votação para jogar em família.">
   <title>Clube do Blefe — Jogo da Família</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root { color-scheme: light; }
@@ -92,205 +92,9 @@
 'use strict';
 
 const MASCOTS = [
-  {
-    id: "lupa",
-    name: "INSPETOR LUPA",
-    roleTag: "DETETIVE",
-    desc: "Sempre de olho nas pistas",
-    svg: `
-      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inspetor Lupa, detetive com cabeça de lupa, chapéu e bloquinho">
-        <ellipse cx="121" cy="222" rx="91" ry="9" fill="#2A211F"/>
-
-        <!-- pernas de borracha -->
-        <path d="M105 171 C91 187 78 198 63 211" fill="none" stroke="#EFE3D3" stroke-width="25" stroke-linecap="round"/>
-        <path d="M105 171 C91 187 78 198 63 211" fill="none" stroke="#2A211F" stroke-width="14" stroke-linecap="round"/>
-        <path d="M143 170 C152 187 160 198 174 210" fill="none" stroke="#EFE3D3" stroke-width="25" stroke-linecap="round"/>
-        <path d="M143 170 C152 187 160 198 174 210" fill="none" stroke="#2A211F" stroke-width="14" stroke-linecap="round"/>
-
-        <!-- sapatos grandes -->
-        <path d="M63 203 C48 195 28 199 19 213 C13 225 24 231 43 231 L86 229 C91 219 83 209 63 203Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M21 222 Q45 228 83 222" fill="none" stroke="#C9B299" stroke-width="4" stroke-linecap="round"/>
-        <path d="M174 203 C190 195 211 199 220 213 C226 225 215 231 196 231 L153 229 C148 219 156 209 174 203Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M156 222 Q194 228 218 222" fill="none" stroke="#C9B299" stroke-width="4" stroke-linecap="round"/>
-
-        <!-- corpo escuro e braços -->
-        <path d="M91 128 C72 139 66 161 73 190 Q119 211 166 188 C173 159 164 137 145 126Z" fill="#2A211F" stroke="#EFE3D3" stroke-width="15" stroke-linejoin="round"/>
-        <path d="M80 145 C58 151 50 166 47 184" fill="none" stroke="#EFE3D3" stroke-width="24" stroke-linecap="round"/>
-        <path d="M80 145 C58 151 50 166 47 184" fill="none" stroke="#2A211F" stroke-width="13" stroke-linecap="round"/>
-        <path d="M157 140 C178 145 188 159 190 177" fill="none" stroke="#EFE3D3" stroke-width="24" stroke-linecap="round"/>
-        <path d="M157 140 C178 145 188 159 190 177" fill="none" stroke="#2A211F" stroke-width="13" stroke-linecap="round"/>
-
-        <!-- bloquinho de anotações -->
-        <g transform="rotate(9 192 180)">
-          <rect x="170" y="153" width="43" height="58" rx="4" fill="#EFE3D3" stroke="#2A211F" stroke-width="5"/>
-          <path d="M177 165 H204 M177 176 H204 M177 187 H199 M177 198 H195" fill="none" stroke="#2A211F" stroke-width="3" stroke-linecap="round"/>
-          <path d="M177 150 V158 M186 150 V158 M195 150 V158 M204 150 V158" stroke="#2A211F" stroke-width="3" stroke-linecap="round"/>
-        </g>
-        <!-- mão segurando o bloquinho -->
-        <path d="M183 178 C176 173 171 180 173 188 C174 197 183 202 192 197 C200 193 199 182 191 178Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="4"/>
-        <path d="M180 185 Q187 190 194 185 M181 192 Q187 197 193 192" fill="none" stroke="#C9B299" stroke-width="2.5" stroke-linecap="round"/>
-
-        <!-- cabeça: aro da lupa -->
-        <circle cx="111" cy="103" r="65" fill="#C9B299" stroke="#EFE3D3" stroke-width="16"/>
-        <circle cx="111" cy="103" r="65" fill="#C9B299" stroke="#2A211F" stroke-width="6"/>
-        <circle cx="111" cy="103" r="53" fill="#EFE3D3" stroke="#2A211F" stroke-width="5"/>
-        <path d="M72 72 Q88 54 104 52" fill="none" stroke="#FFF9F0" stroke-width="6" stroke-linecap="round"/>
-
-        <!-- expressão desconfiada -->
-        <path d="M75 91 Q91 88 101 94" fill="none" stroke="#2A211F" stroke-width="5" stroke-linecap="round"/>
-        <path d="M121 94 Q137 85 151 89" fill="none" stroke="#2A211F" stroke-width="5" stroke-linecap="round"/>
-        <ellipse cx="91" cy="111" rx="11" ry="14" fill="#FFFDF8" stroke="#2A211F" stroke-width="3"/>
-        <ellipse cx="135" cy="111" rx="11" ry="14" fill="#FFFDF8" stroke="#2A211F" stroke-width="3"/>
-        <ellipse cx="94" cy="113" rx="4.5" ry="7" fill="#2A211F"/>
-        <ellipse cx="131" cy="113" rx="4.5" ry="7" fill="#2A211F"/>
-        <path d="M94 146 Q111 139 128 146" fill="none" stroke="#2A211F" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M69 110 Q65 124 70 134 M153 109 Q157 123 151 133" fill="none" stroke="#C9B299" stroke-width="2.5" stroke-linecap="round"/>
-
-        <!-- braço levantado e luva na aba do chapéu -->
-        <path d="M76 79 C53 68 43 52 49 34" fill="none" stroke="#EFE3D3" stroke-width="23" stroke-linecap="round"/>
-        <path d="M76 79 C53 68 43 52 49 34" fill="none" stroke="#2A211F" stroke-width="5" stroke-linecap="round"/>
-        <path d="M44 37 C31 36 23 26 29 17 C34 8 45 10 50 20 C48 8 60 4 67 12 C73 20 66 31 59 37 C70 35 77 43 72 51 C67 60 53 54 44 47Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M34 25 Q42 29 47 23 M48 37 Q57 41 63 34" fill="none" stroke="#C9B299" stroke-width="3" stroke-linecap="round"/>
-
-        <!-- chapéu fedora inclinado -->
-        <g transform="rotate(-17 78 37)">
-          <path d="M28 45 Q50 35 76 35 Q102 35 128 46 Q131 51 122 55 Q78 63 34 55 Q23 52 28 45Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
-          <path d="M48 42 L56 13 Q73 -1 92 13 L108 42 Q78 52 48 42Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
-          <path d="M51 34 Q76 27 103 35" fill="none" stroke="#2A211F" stroke-width="8"/>
-          <path d="M61 12 Q75 19 89 12" fill="none" stroke="#C9B299" stroke-width="3" stroke-linecap="round"/>
-        </g>
-      </svg>
-    `
-  },
-  {
-    id: "espiao",
-    name: "O ESPIÃO",
-    roleTag: "IMPOSTOR",
-    desc: "Mestre do disfarce e do blefe",
-    svg: `
-      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="O Espião, personagem misterioso de sobretudo e chapéu fazendo silêncio">
-        <ellipse cx="120" cy="222" rx="91" ry="9" fill="#2A211F"/>
-
-        <!-- pernas escuras saindo do sobretudo -->
-        <path d="M98 177 C89 193 77 204 65 212" fill="none" stroke="#EFE3D3" stroke-width="25" stroke-linecap="round"/>
-        <path d="M98 177 C89 193 77 204 65 212" fill="none" stroke="#2A211F" stroke-width="15" stroke-linecap="round"/>
-        <path d="M143 177 C151 193 163 203 177 211" fill="none" stroke="#EFE3D3" stroke-width="25" stroke-linecap="round"/>
-        <path d="M143 177 C151 193 163 203 177 211" fill="none" stroke="#2A211F" stroke-width="15" stroke-linecap="round"/>
-        <path d="M65 204 C50 198 32 202 25 216 C20 227 31 232 49 232 L88 229 C90 219 82 209 65 204Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M26 223 Q52 229 85 222" fill="none" stroke="#C9B299" stroke-width="4" stroke-linecap="round"/>
-        <path d="M176 204 C192 198 210 202 217 216 C222 227 211 232 193 232 L154 229 C152 219 160 209 176 204Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M155 222 Q190 229 216 223" fill="none" stroke="#C9B299" stroke-width="4" stroke-linecap="round"/>
-
-        <!-- sobretudo, silhueta com contorno externo de adesivo -->
-        <path d="M78 91 L50 112 L66 145 L73 190 Q120 211 168 190 L176 145 L190 112 L161 91Z" fill="#EFE3D3" stroke="#EFE3D3" stroke-width="17" stroke-linejoin="round"/>
-        <path d="M78 91 L50 112 L66 145 L73 190 Q120 211 168 190 L176 145 L190 112 L161 91Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="6" stroke-linejoin="round"/>
-
-        <!-- gola levantada -->
-        <path d="M83 86 L50 107 L75 132 L105 106Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M157 86 L190 107 L165 132 L135 106Z" fill="#DFCCB5" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M82 93 L100 108 M158 93 L140 108" fill="none" stroke="#C9B299" stroke-width="3" stroke-linecap="round"/>
-
-        <!-- lapelas cruzadas -->
-        <path d="M88 105 L120 132 L105 160 L77 126Z" fill="#F8EFE3" stroke="#2A211F" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M152 105 L120 132 L135 160 L163 126Z" fill="#DFCCB5" stroke="#2A211F" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M119 132 L118 188" stroke="#2A211F" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="130" cy="157" r="5" fill="#C9B299" stroke="#2A211F" stroke-width="3"/>
-        <circle cx="130" cy="177" r="5" fill="#C9B299" stroke="#2A211F" stroke-width="3"/>
-        <path d="M77 153 Q91 161 105 154 M163 153 Q149 161 135 154" fill="none" stroke="#C9B299" stroke-width="3" stroke-linecap="round"/>
-
-        <!-- braço direito escondido no bolso -->
-        <path d="M164 119 Q188 136 174 158 L155 170" fill="none" stroke="#2A211F" stroke-width="17" stroke-linecap="round"/>
-        <path d="M164 119 Q188 136 174 158 L155 170" fill="none" stroke="#EFE3D3" stroke-width="10" stroke-linecap="round"/>
-        <path d="M151 164 Q162 157 171 167 Q174 176 161 180 L145 175Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="4" stroke-linejoin="round"/>
-
-        <!-- rosto na sombra -->
-        <path d="M83 48 Q120 27 157 48 L151 91 Q142 115 120 119 Q98 115 89 91Z" fill="#2A211F" stroke="#EFE3D3" stroke-width="7" stroke-linejoin="round"/>
-        <path d="M91 75 Q104 83 114 75 Q104 68 91 75Z" fill="#EFE3D3"/>
-        <path d="M127 75 Q139 83 150 75 Q139 68 127 75Z" fill="#EFE3D3"/>
-        <ellipse cx="106" cy="76" rx="3.5" ry="5" fill="#2A211F"/>
-        <ellipse cx="138" cy="76" rx="3.5" ry="5" fill="#2A211F"/>
-
-        <!-- braço esquerdo dobrado e mão shhh -->
-        <path d="M79 117 Q65 132 83 148 L108 130" fill="none" stroke="#EFE3D3" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M79 117 Q65 132 83 148 L108 130" fill="none" stroke="#2A211F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M105 132 C96 125 98 114 108 110 C116 108 124 114 126 122 C133 117 142 121 140 130 C138 138 126 145 116 143Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M115 123 L118 81 Q119 70 127 69 Q136 70 134 83 L130 126" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M111 133 Q116 137 121 133 M128 134 Q133 138 137 133" fill="none" stroke="#C9B299" stroke-width="2.5" stroke-linecap="round"/>
-
-        <!-- chapéu fedora baixo, sombra sobre os olhos -->
-        <path d="M53 61 Q83 49 120 50 Q158 49 187 62 Q192 70 180 75 Q120 86 60 75 Q46 70 53 61Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M79 58 L86 22 Q120 4 153 22 L162 58Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M82 48 Q120 39 159 48" fill="none" stroke="#2A211F" stroke-width="9"/>
-        <path d="M101 20 Q120 30 139 20" fill="none" stroke="#C9B299" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-    `
-  },
-  {
-    id: "caneca",
-    name: "CANECA CAFÉ",
-    roleTag: "ANFITRIÃO",
-    desc: "Alma da festa e bom de papo",
-    svg: `
-      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Caneca Café, personagem alegre com café, alça e luva acenando">
-        <ellipse cx="120" cy="222" rx="88" ry="9" fill="#2A211F"/>
-
-        <!-- pernas flexíveis -->
-        <path d="M99 171 C87 188 75 201 61 211" fill="none" stroke="#EFE3D3" stroke-width="24" stroke-linecap="round"/>
-        <path d="M99 171 C87 188 75 201 61 211" fill="none" stroke="#2A211F" stroke-width="14" stroke-linecap="round"/>
-        <path d="M145 171 C153 188 165 200 180 210" fill="none" stroke="#EFE3D3" stroke-width="24" stroke-linecap="round"/>
-        <path d="M145 171 C153 188 165 200 180 210" fill="none" stroke="#2A211F" stroke-width="14" stroke-linecap="round"/>
-
-        <!-- sapatos -->
-        <path d="M61 204 C45 197 28 202 20 215 C15 226 27 232 46 232 L86 229 C89 219 79 209 61 204Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M22 223 Q50 230 83 223" fill="none" stroke="#C9B299" stroke-width="4" stroke-linecap="round"/>
-        <path d="M180 203 C195 197 213 202 220 215 C225 226 213 232 194 232 L155 229 C152 219 162 209 180 203Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M157 223 Q191 229 218 223" fill="none" stroke="#C9B299" stroke-width="4" stroke-linecap="round"/>
-
-        <!-- alça da caneca atrás do corpo -->
-        <path d="M169 83 C216 74 224 111 211 139 C203 156 184 158 165 146" fill="none" stroke="#EFE3D3" stroke-width="25" stroke-linecap="round"/>
-        <path d="M169 83 C216 74 224 111 211 139 C203 156 184 158 165 146" fill="none" stroke="#2A211F" stroke-width="6" stroke-linecap="round"/>
-        <path d="M177 98 C198 93 204 112 198 128 C194 138 184 139 172 132" fill="none" stroke="#C9B299" stroke-width="5" stroke-linecap="round"/>
-
-        <!-- braço esquerdo levantado -->
-        <path d="M65 109 C48 101 39 85 31 67" fill="none" stroke="#EFE3D3" stroke-width="24" stroke-linecap="round"/>
-        <path d="M65 109 C48 101 39 85 31 67" fill="none" stroke="#2A211F" stroke-width="5" stroke-linecap="round"/>
-
-        <!-- corpo da caneca -->
-        <path d="M64 68 Q65 59 77 59 L163 59 Q176 59 176 72 L167 167 Q120 188 73 167Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="6" stroke-linejoin="round"/>
-        <path d="M143 66 L169 66 L162 165 Q149 171 135 174Z" fill="#C9B299" opacity=".65"/>
-        <path d="M76 71 L78 83" fill="none" stroke="#FFF9F0" stroke-width="4" stroke-linecap="round"/>
-
-        <!-- café visto por cima -->
-        <ellipse cx="120" cy="64" rx="54" ry="17" fill="#EFE3D3" stroke="#2A211F" stroke-width="6"/>
-        <ellipse cx="120" cy="64" rx="43" ry="10" fill="#2A211F"/>
-        <path d="M95 63 Q120 55 145 64" fill="none" stroke="#C9B299" stroke-width="2.5" stroke-linecap="round"/>
-
-        <!-- olhos grandes e alegres -->
-        <ellipse cx="101" cy="111" rx="12" ry="16" fill="#FFFDF8" stroke="#2A211F" stroke-width="3.5"/>
-        <ellipse cx="140" cy="111" rx="12" ry="16" fill="#FFFDF8" stroke="#2A211F" stroke-width="3.5"/>
-        <ellipse cx="105" cy="114" rx="4.5" ry="7" fill="#2A211F"/>
-        <ellipse cx="136" cy="114" rx="4.5" ry="7" fill="#2A211F"/>
-        <path d="M88 96 Q98 89 108 95 M132 95 Q143 88 153 96" fill="none" stroke="#2A211F" stroke-width="3.5" stroke-linecap="round"/>
-
-        <!-- sorriso aberto -->
-        <path d="M94 133 Q120 163 148 132 Q144 157 120 160 Q99 158 94 133Z" fill="#2A211F" stroke="#2A211F" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M105 144 Q120 139 137 145 Q122 155 105 144Z" fill="#C9B299"/>
-        <path d="M83 121 Q77 126 83 133 M157 121 Q164 126 158 133" fill="none" stroke="#C9B299" stroke-width="2.5" stroke-linecap="round"/>
-
-        <!-- mão de luva acenando -->
-        <path d="M29 67 C18 62 10 49 8 37" fill="none" stroke="#EFE3D3" stroke-width="8" stroke-linecap="round"/>
-        <path d="M29 67 C18 62 10 49 8 37" fill="none" stroke="#2A211F" stroke-width="3" stroke-linecap="round"/>
-        <path d="M13 47 C4 43 2 30 9 24 C14 19 20 23 22 31 C24 18 35 17 39 25 C42 33 34 41 30 46 C40 39 49 45 47 54 C45 63 31 66 22 61 C17 59 14 54 13 47Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="4.5" stroke-linejoin="round"/>
-        <path d="M11 34 Q16 40 22 39 M24 29 Q30 36 35 35 M25 47 Q32 53 39 48" fill="none" stroke="#C9B299" stroke-width="2.5" stroke-linecap="round"/>
-
-        <!-- braço direito apoiado na cintura -->
-        <path d="M169 124 Q191 130 189 151" fill="none" stroke="#EFE3D3" stroke-width="22" stroke-linecap="round"/>
-        <path d="M169 124 Q191 130 189 151" fill="none" stroke="#2A211F" stroke-width="5" stroke-linecap="round"/>
-        <path d="M177 149 Q182 139 195 143 Q205 148 198 160 Q192 169 180 162Z" fill="#EFE3D3" stroke="#2A211F" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M183 150 Q188 155 193 151 M183 157 Q189 162 195 157" fill="none" stroke="#C9B299" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-    `
-  }
+  {id:"lupa",name:"INSPETOR LUPA",roleTag:"DETETIVE",desc:"Sempre de olho nas pistas",svg:'<span class="mascot-image mascot-image-lupa" role="img" aria-label="Inspetor Lupa"></span>'},
+  {id:"espiao",name:"O ESPIÃO",roleTag:"IMPOSTOR",desc:"Mestre do disfarce e do blefe",svg:'<span class="mascot-image mascot-image-espiao" role="img" aria-label="O Espião"></span>'},
+  {id:"caneca",name:"CANECA CAFÉ",roleTag:"ANFITRIÃO",desc:"Alma da festa e bom de papo",svg:'<span class="mascot-image mascot-image-caneca" role="img" aria-label="Caneca Café"></span>'}
 ];
 
 const DEFAULT_QUESTION_PAIRS = [
@@ -510,124 +314,89 @@ function calculateScoresAndFinish() {
 function mascotCard(m) {
   const selected = state.selectedMascotId === m.id;
   return `
-    <button type="button" onclick="selectMascot('${m.id}')"
-      class="mascot-poster-choice ${selected ? 'is-selected' : ''}"
-      aria-pressed="${selected}" aria-label="Escolher ${m.name}">
-      <span class="poster-mascot-art">${m.svg}</span>
-      <span class="poster-mascot-name">${m.name}</span>
-      <span class="poster-mascot-role">${m.roleTag}</span>
-      <span class="poster-mascot-check">${selected ? '✓ SELECIONADO' : 'ESCOLHER'}</span>
-    </button>
-  `;
+    <button type="button" class="mascot-select-card ${selected?'is-selected':''}"
+      onclick="selectMascot('${m.id}')" aria-pressed="${selected}">
+      <span class="mascot-select-image">${m.svg}</span>
+      <strong>${m.name}</strong><small>${m.roleTag}</small>
+      <span class="mascot-select-state">${selected?'✓ ESCOLHIDO':'ESCOLHER'}</span>
+    </button>`;
 }
 
 function renderSetupScreen() {
-  const playersHTML = state.players.length
-    ? `
-      <div class="player-list">
-        ${state.players.map(p => {
-          const mascot = getMascot(p.mascotId);
-          return `
-            <div class="player-item animate-card">
-              <span class="player-mascot">${mascot.svg}</span>
-              <span class="player-info">
-                <strong>${esc(p.name)}</strong>
-                <small>${mascot.name}${p.score ? ' · ' + p.score + ' PTS' : ''}</small>
-              </span>
-              <button onclick="removePlayer('${p.id}')" class="remove-player" type="button"
-                title="Remover jogador" aria-label="Remover ${esc(p.name)}">×</button>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    `
-    : `
-      <div class="empty-roster">
-        <span class="file-stamp">ARQUIVO VAZIO</span>
-        <p>Ainda não há ninguém na roda.</p>
-        <small>Cadastre pelo menos três pessoas para começar.</small>
-      </div>
-    `;
+  const playersHTML = state.players.length ? `
+    <div class="roster-grid">${state.players.map(p => {
+      const mascot=getMascot(p.mascotId);
+      return `<article class="roster-player">
+        <span class="roster-avatar">${mascot.svg}</span>
+        <span class="roster-player-copy"><strong>${esc(p.name)}</strong><small>${mascot.name}${p.score?' · '+p.score+' PTS':''}</small></span>
+        <button class="roster-remove" onclick="removePlayer('${p.id}')" aria-label="Remover ${esc(p.name)}">×</button>
+      </article>`;
+    }).join('')}</div>`
+    : `<div class="roster-empty"><span>♧</span><strong>A mesa ainda está vazia.</strong><p>Cadastre de 3 a 10 pessoas para começar.</p></div>`;
 
   return `
-    <section class="setup-screen animate-card">
-      <section class="poster-hero">
-        <div class="poster-heading">
-          <span class="poster-kicker">UM JOGO DE SEGREDOS, SUSPEITAS E BLEFES</span>
-          <h2>CLUBE DO BLEFE<span>!</span></h2>
-          <p>DESENHA. CHUTA. ACERTA.</p>
+    <section class="home-view animate-card">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">✳ UM JOGO DE SEGREDOS E SUSPEITAS</div>
+          <h1>Uma pergunta.<br>Várias respostas.<br><span class="marker-word">Um espião.</span></h1>
+          <p>Todo mundo recebe uma pergunta… menos uma pessoa. Descubra quem está blefando antes que seja tarde!</p>
+          <div class="hero-actions">
+            <button class="button button-primary" onclick="document.getElementById('player-name-input').focus()">▶ Montar a roda ↗</button>
+            <button class="button button-secondary" onclick="openModal('modal-custom-q')">＋ Criar pergunta</button>
+          </div>
+          <div class="hero-footnote"><b>3 — 10</b> jogadores · Um aparelho · Um impostor</div>
         </div>
-        <div class="poster-character-stage">
-          ${MASCOTS.map(mascotCard).join('')}
+        <div class="hero-mascot-stage">
+          <div class="mascot-callout">Conheça a turma! ✦</div>
+          <div class="hero-poster-frame">
+            <img class="hero-mascot-poster" src="./assets/mascotes-oficiais-original.webp"
+              alt="Imagem original dos mascotes: Inspetor Lupa, O Espião e Caneca Café"
+              width="1344" height="756" fetchpriority="high">
+          </div>
+          <div class="mascot-caption">✳ Três personagens. Só um blefa.</div>
         </div>
       </section>
 
-      <div class="lobby-heading">
-        <div>
-          <span class="dossier-kicker">ARQUIVO Nº 001 · JOGO DA FAMÍLIA</span>
-          <h2>QUEM VAI JOGAR?</h2>
-          <p>Escolha seu mascote e cadastre quem vai participar da rodada.</p>
+      <section class="how-section">
+        <div class="section-heading"><div><span>É FÁCIL ENTRAR NO JOGO</span><h2>Como funciona?</h2></div><i>psiu… tem alguém mentindo ✦</i></div>
+        <div class="feature-grid">
+          <article class="feature-card feature-purple"><b>01</b><span>♧</span><h3>Monte a roda</h3><p>Cadastrem de 3 a 10 pessoas e cada uma escolhe seu mascote.</p></article>
+          <article class="feature-card feature-yellow"><b>02</b><span>✉</span><h3>Leia em segredo</h3><p>Detetives recebem a mesma pergunta. O Espião recebe outra.</p></article>
+          <article class="feature-card feature-coral"><b>03</b><span>⌕</span><h3>Responda e debata</h3><p>Todo mundo responde. Depois, descubram quem está estranho.</p></article>
+          <article class="feature-card feature-green"><b>04</b><span>♛</span><h3>Vote e revele</h3><p>Acusem em segredo e descubram quem enganou a família.</p></article>
         </div>
-        <button onclick="openModal('modal-custom-q')" class="btn-vintage custom-question-button" type="button">
-          + NOVA PERGUNTA
-        </button>
-      </div>
+      </section>
 
-      <section class="lobby-panel">
-        <div class="setup-grid">
-          <section class="setup-field-card">
-            <div class="panel-title-row">
-              <span class="panel-number">01</span>
-              <div>
-                <h3>ENTRE PARA O CLUBE</h3>
-                <p>Escreva seu nome ou apelido.</p>
-              </div>
-            </div>
-            <label for="player-name-input" class="field-label">NOME DO JOGADOR</label>
+      <section class="setup-section" id="setup">
+        <div class="section-heading"><div><span>A PARTIDA COMEÇA AQUI</span><h2>Prepare sua mesa ✳</h2></div><i>escolha seu personagem</i></div>
+        <div class="setup-workbench">
+          <section class="setup-card">
+            <div class="setup-card-heading"><b>01</b><div><small>PRIMEIRO PASSO</small><h3>Escolha seu mascote</h3></div></div>
+            <div class="mascot-select-grid">${MASCOTS.map(mascotCard).join('')}</div>
+            <div class="form-divider">DEPOIS, IDENTIFIQUE-SE</div>
+            <label for="player-name-input">SEU NOME OU APELIDO</label>
             <div class="player-add-row">
-              <input id="player-name-input" type="text" maxlength="18"
-                placeholder="Ex.: Nick, Abraão, Ellen..." class="input-vintage"
-                autocomplete="off" onkeydown="if(event.key==='Enter')addPlayer()">
-              <button onclick="addPlayer()" ${state.players.length >= 10 ? 'disabled' : ''}
-                class="btn-vintage add-player-button" type="button">+ ENTRAR</button>
+              <input id="player-name-input" type="text" maxlength="18" placeholder="Ex.: Nick, Abraão, Ellen..."
+                class="input-vintage" autocomplete="off" onkeydown="if(event.key==='Enter')addPlayer()">
+              <button class="button button-secondary add-player-button" onclick="addPlayer()" ${state.players.length>=10?'disabled':''}>＋ Entrar</button>
             </div>
-            <p class="field-note">O aparelho passa de mão em mão. Cada pessoa verá apenas sua própria pergunta.</p>
-            <button onclick="openModal('modal-custom-q')" class="custom-question-link" type="button">
-              + Criar perguntas personalizadas
-            </button>
+            <p class="field-note">ⓘ O aparelho passa de mão em mão. Cada pessoa verá somente sua pergunta.</p>
+            <button class="custom-question-link" onclick="openModal('modal-custom-q')">＋ Adicionar perguntas personalizadas</button>
           </section>
-
-          <section class="setup-field-card roster-card">
-            <div class="roster-head">
-              <div class="panel-title-row">
-                <span class="panel-number">02</span>
-                <div>
-                  <h3>MEMBROS NA RODA</h3>
-                  <p>Quem está participando desta partida.</p>
-                </div>
-              </div>
-              <span class="roster-count">${state.players.length}<i>/10</i></span>
-            </div>
-            <div class="roster-status ${state.players.length >= 3 ? 'is-ready' : ''}">
-              <span class="status-dot"></span>
-              ${state.players.length < 3 ? 'FALTAM ' + (3-state.players.length) + ' PARA COMEÇAR' : 'TODOS PRONTOS PARA JOGAR'}
-            </div>
+          <section class="setup-card roster-card">
+            <div class="roster-heading"><div class="setup-card-heading"><b>02</b><div><small>SUA EQUIPE</small><h3>Jogadores inscritos</h3></div></div><span class="roster-count"><strong>${state.players.length}</strong>/10</span></div>
+            <div class="roster-status ${state.players.length>=3?'is-ready':''}">● ${state.players.length<3?'Faltam '+(3-state.players.length)+' para começar':'Todo mundo pronto para jogar!'}</div>
             ${playersHTML}
-            <button onclick="startNewRound()" ${state.players.length < 3 ? 'disabled' : ''}
-              class="btn-vintage-ink start-game-button" type="button">
-              ${state.round ? 'INICIAR PRÓXIMA RODADA' : 'INICIAR PARTIDA'} <span>↗</span>
+            <div class="roster-limits"><span>✳ Mínimo de 3 jogadores</span><span>Máximo de 10</span></div>
+            <button class="button button-primary button-block start-game-button" onclick="startNewRound()" ${state.players.length<3?'disabled':''}>
+              ${state.round?'Próxima rodada':'Começar partida'} <span>→</span>
             </button>
           </section>
         </div>
       </section>
-
-      <div class="club-footnote">
-        <span>✦</span>
-        <p>3 A 10 JOGADORES · 1 ESPIÃO · PROIBIDO ESPIAR O DOSSIÊ ALHEIO</p>
-        <span>✦</span>
-      </div>
-    </section>
-  `;
+      <footer class="home-footer"><span><b>Clube do Blefe!</b> Feito para jogar junto e desconfiar de todo mundo.</span><span>Desenha. Chuta. Acerta. ✳</span></footer>
+    </section>`;
 }
 
 function renderPassScreen() {
